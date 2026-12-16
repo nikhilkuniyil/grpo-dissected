@@ -1,0 +1,29 @@
+name, memory.total [MiB], driver_version
+NVIDIA CMP 170HX, 65536 MiB, 615.71.10
+Could not read the CUDA version from nvidia-smi; continuing, torch is checked below.
+Filesystem      Size  Used Avail Use% Mounted on
+overlay          60G  133M   60G   1% /
+2.15.0+cu132 NVIDIA CMP 170HX
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 12 files:   8%|▊         | 1/12 [00:00<00:04,  2.52it/s]Fetching 12 files:  17%|█▋        | 2/12 [00:00<00:02,  4.00it/s]Fetching 12 files:  25%|██▌       | 3/12 [00:00<00:02,  4.15it/s]Fetching 12 files:  50%|█████     | 6/12 [00:01<00:00,  7.15it/s]Fetching 12 files:  58%|█████▊    | 7/12 [00:01<00:00,  5.09it/s]Fetching 12 files:  67%|██████▋   | 8/12 [00:01<00:00,  5.59it/s]Fetching 12 files:  83%|████████▎ | 10/12 [00:01<00:00,  7.43it/s]Fetching 12 files:  92%|█████████▏| 11/12 [01:09<00:15, 15.80s/it]Fetching 12 files: 100%|██████████| 12/12 [01:24<00:00, 15.66s/it]Fetching 12 files: 100%|██████████| 12/12 [01:24<00:00,  7.06s/it]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+raw rows: 7473 train, 1319 test
+few-shot questions found in GSM8K train: 0/3, in test: 0/3
+duplicate questions inside train: 0
+wrote {'train': 6400, 'val': 1024, 'test': 1319} to /workspace/grpo-study/data
+..............F......................................................sss [ 87%]
+sss.ssssss                                                               [100%]
+=================================== FAILURES ===================================
+_________________________ test_zero_lr_changes_nothing _________________________
+
+    def test_zero_lr_changes_nothing():
+        c = run(BanditConfig(steps=5, lr=0.0), 0)["curve"]
+>       assert max(c) - min(c) < 1e-9
+E       assert (0.043115295469760895 - 0.043115291744470596) < 1e-09
+E        +  where 0.043115295469760895 = max([0.043115295469760895, 0.043115291744470596, 0.043115291744470596, 0.043115291744470596, 0.043115291744470596, 0.043115291744470596])
+E        +  and   0.043115291744470596 = min([0.043115295469760895, 0.043115291744470596, 0.043115291744470596, 0.043115291744470596, 0.043115291744470596, 0.043115291744470596])
+
+tests/test_bandit.py:12: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_bandit.py::test_zero_lr_changes_nothing - assert (0.0431152...
+1 failed, 69 passed, 12 skipped, 9 deselected in 5.45s

@@ -1,0 +1,87 @@
+{
+  "args": {
+    "steps": 3,
+    "rollouts": 256,
+    "group_size": 8,
+    "gen_batch": 64,
+    "microbatch": 8,
+    "max_new_tokens": 512,
+    "no_grad_checkpointing": false,
+    "force_max_tokens": true,
+    "eval_n": 0,
+    "price": null,
+    "tiny": false,
+    "out": "results/raw/bench_worst.json"
+  },
+  "env": {
+    "python": "3.12.3",
+    "torch": "2.15.0+cu132",
+    "transformers": "5.27.1",
+    "platform": "Linux-6.8.0-155-generic-x86_64-with-glibc2.39",
+    "command": "/workspace/grpo-study/scripts/benchmark.py --force-max-tokens --steps 3 --eval-n 0 --out results/raw/bench_worst.json",
+    "time": "2026-12-16 20:23:39",
+    "gpu": "NVIDIA CMP 170HX",
+    "gpu_mem_gb": 68.1,
+    "git_commit": "none"
+  },
+  "steps": [
+    {
+      "reward_mean": 0.01171875,
+      "mixed_group_frac": 0.09375,
+      "informative_groups": 3,
+      "len_mean": 512.0,
+      "len_correct": 512.0,
+      "len_wrong": 512.0,
+      "truncated_rate": 0.00390625,
+      "format_rate": 0.95703125,
+      "grad_norm": 0.1051769033074379,
+      "loss": 0.0,
+      "gen_tokens": 131072,
+      "gen_s": 60.69226264953613,
+      "train_s": 32.13690900802612,
+      "peak_gb": 29.698335744,
+      "step_s": 92.82917165756226,
+      "gen_tokens_per_s": 2159.616304912992
+    },
+    {
+      "reward_mean": 0.05078125,
+      "mixed_group_frac": 0.25,
+      "informative_groups": 8,
+      "len_mean": 512.0,
+      "len_correct": 512.0,
+      "len_wrong": 512.0,
+      "truncated_rate": 0.01953125,
+      "format_rate": 0.8515625,
+      "grad_norm": 0.18202488124370575,
+      "loss": -4.656612873077393e-10,
+      "gen_tokens": 131072,
+      "gen_s": 58.34990382194519,
+      "train_s": 29.420344591140747,
+      "peak_gb": 32.592098816,
+      "step_s": 87.77024841308594,
+      "gen_tokens_per_s": 2246.3104720783494
+    },
+    {
+      "reward_mean": 0.03125,
+      "mixed_group_frac": 0.1875,
+      "informative_groups": 6,
+      "len_mean": 512.0,
+      "len_correct": 512.0,
+      "len_wrong": 512.0,
+      "truncated_rate": 0.00390625,
+      "format_rate": 0.578125,
+      "grad_norm": 0.13814643025398254,
+      "loss": -1.862645149230957e-09,
+      "gen_tokens": 131072,
+      "gen_s": 57.977428913116455,
+      "train_s": 28.769943237304688,
+      "peak_gb": 32.53899264,
+      "step_s": 86.74737215042114,
+      "gen_tokens_per_s": 2260.7418517371866
+    }
+  ],
+  "projection": {
+    "step_s": 86.74737215042114,
+    "hours_per_80_step_run": 1.9277193811204698
+  }
+}

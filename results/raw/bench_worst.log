@@ -1,0 +1,13 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/179 [00:00<?, ?it/s]Loading weights: 100%|██████████| 179/179 [00:00<00:00, 4041.30it/s]
+/workspace/grpo-study/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3207: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files:  25%|██▌       | 2/8 [00:00<00:01,  5.07it/s]Fetching 8 files:  38%|███▊      | 3/8 [00:00<00:00,  6.04it/s]Fetching 8 files:  88%|████████▊ | 7/8 [00:00<00:00, 14.90it/s]Fetching 8 files: 100%|██████████| 8/8 [00:04<00:00,  1.91it/s]
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+{"reward_mean": 0.01171875, "mixed_group_frac": 0.09375, "informative_groups": 3, "len_mean": 512.0, "len_correct": 512.0, "len_wrong": 512.0, "truncated_rate": 0.00390625, "format_rate": 0.95703125, "grad_norm": 0.1051769033074379, "loss": 0.0, "gen_tokens": 131072, "gen_s": 60.69226264953613, "train_s": 32.13690900802612, "peak_gb": 29.698335744, "step_s": 92.82917165756226, "gen_tokens_per_s": 2159.616304912992}
+{"reward_mean": 0.05078125, "mixed_group_frac": 0.25, "informative_groups": 8, "len_mean": 512.0, "len_correct": 512.0, "len_wrong": 512.0, "truncated_rate": 0.01953125, "format_rate": 0.8515625, "grad_norm": 0.18202488124370575, "loss": -4.656612873077393e-10, "gen_tokens": 131072, "gen_s": 58.34990382194519, "train_s": 29.420344591140747, "peak_gb": 32.592098816, "step_s": 87.77024841308594, "gen_tokens_per_s": 2246.3104720783494}
+{"reward_mean": 0.03125, "mixed_group_frac": 0.1875, "informative_groups": 6, "len_mean": 512.0, "len_correct": 512.0, "len_wrong": 512.0, "truncated_rate": 0.00390625, "format_rate": 0.578125, "grad_norm": 0.13814643025398254, "loss": -1.862645149230957e-09, "gen_tokens": 131072, "gen_s": 57.977428913116455, "train_s": 28.769943237304688, "peak_gb": 32.53899264, "step_s": 86.74737215042114, "gen_tokens_per_s": 2260.7418517371866}
+{
+  "step_s": 86.74737215042114,
+  "hours_per_80_step_run": 1.9277193811204698
+}
