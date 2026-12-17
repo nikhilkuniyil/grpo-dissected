@@ -48,6 +48,16 @@ Harness verified on a real GPU (setup, tests, benchmark). No training run yet: t
 
 - 2026-12-17: GPU session prepared. `scripts/fetch_model_mirror.sh` (hash-checked fallback when huggingface.co is unreachable; tested on small files incl. tamper detection, the 6 GB download itself only on the last pod), `configs/model_sha256.txt`, `configs/data_sha256.txt`, `setup_pod.sh` uses both, `configs/stageR_G8_seed1.json` (identical to seed 0 except run_id and seed). Price ceiling given by you: under $1.50/h.
 
+- 2026-12-17 GPU session 2 (Vast CMP 170HX 64 GB, host reached Hugging Face; price under $1.50/h per you, exact bill unchecked): **stage R seed 1 (`R_G8_seed1`) finished** (commit 6a0a686, clean) and **paired evaluation on all 1024 validation questions** (not the test set; results/evals/*.json hold every answer; one comparison per model, exploratory):
+  - greedy: base 45.3% | seed0 step80 39.7% (-5.6 pts, 95% CI -9.0 to -2.2, McNemar p=0.0013; fixed 124, broken 181) | seed1 step80 41.0% (-4.3, CI -7.7 to -0.9, p=0.016; fixed 138, broken 182)
+  - sampled: base 23.2% | seed0 39.6% (+16.3, CI +13.0 to +19.5) | seed1 36.5% (+13.3, CI +10.2 to +16.5)
+  - Greedy loss is not mainly truncation: of the 181 / 182 questions the base got right and the trained model got wrong, only 10 / 14 hit the 512-token limit; 171 / 168 were well-formed wrong answers. Accuracy among well-formed answers: base 45.8%, seed0 42.2%, seed1 43.8%. Greedy truncation rose 1.2% -> 5.9% / 6.2%.
+  - The two seeds agree on 71% of questions' greedy outcome; both right on 26%.
+  - Hypothesis (NOT tested): training mostly closed the base model's gap between greedy (45%) and sampled (23%) accuracy, i.e. sharpened sampling, without improving greedy reasoning. Stage R gate (greedy >= 0.48 at step 80) is NOT met in either seed.
+  - Seed noise at step 0: same model, sampled 27.7% vs 23.4% on 256 questions (different sampling seed), so gaps under about 5 points on 256 questions mean little. Both seeds show the same dip and recovery in validation (step 10 greedy 32.8 / 32.4).
+  - Caveat: snapshot evals use bf16-rounded weights. On the first 256 questions, seed0 step 80 scores 41.4 / 40.2 (greedy / sampled) from the snapshot vs 42.2 / 39.5 in training; seed1 39.1 / 34.8 vs 40.6 / 39.5. Mostly within noise; rounding not fully excluded.
+  - Transfer lessons: Mac upload to the pod is about 0.35 MB/s; snapshots are sent as a compressed difference from the base (`scripts/delta_pack.py`, 558 MB instead of 3 GB, rebuilt byte-exact, per-tensor SHA-256). A 3 GB parallel upload earlier produced a truncated file that the SHA-256 check caught. Seed 1 snapshot downloaded to this Mac (checkpoints/R_G8_seed1/step80, SHA-256 verified; its step 40 was not copied).
+
 ## Latest commands and run IDs
 - `.venv/bin/python -m scripts.train configs/stageR_G8_seed0.json` -> results/raw/R_G8_seed0/ (config.json, metrics.jsonl, completions.jsonl, R.log)
 - GPU: `bash scripts/setup_pod.sh`; `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True .venv/bin/python -m scripts.benchmark --force-max-tokens --steps 3 --eval-n 0 --out results/raw/bench_worst.json`; `... -m scripts.benchmark --steps 4 --out results/raw/bench.json` -> results/raw/{bench,bench_worst}.json, bench_worst.log, pod_setup.log, pod_pip_freeze.txt
@@ -65,8 +75,6 @@ Toy tabular bandit only (not evidence about LLMs). Learning rate dominates: at l
 - The Vast instance has no persistent volume: copy results off before destroying it.
 - Storage: ~3 GB per bf16 checkpoint.
 ## Next 1-3 tasks
-PROPOSED next stage ("R2: is the replication real?"), not yet approved:
-1. Stage R gate NOT met: plan asks for greedy validation >= 0.48 at step 80, we have 0.422 (peak 0.449 at step 60; sampled rose 27.7 -> 39.5). Free checks on the logged completions: the strict grader costs under 0.5 points where an answer tag exists, and a reference-style last-number fallback would rescue only about 0.2-0.5 points of the 3-9% untagged (mostly truncated) answers, so the grader does not explain the gap.
-2. Laptop, free: log per-question validation completions; script to evaluate any snapshot on all 1024 validation questions (paired stats); weight-delta analysis (P1) on step 40/80 vs base.
-3. One GPU session (about 3.5 h): paired full-validation eval of base, step 40, step 80 (about 0.4 h), then stage R seed 1 (about 2.6 h) with per-question validation logging. Then decide: stage A as planned, or diff against the reference code first.
-Measured: one 80-step run takes about 2.6 h wall (99 s/step plus validation), not the 1.7 h projected from the benchmark; core plan from here is about 28 GPU-h.
+1. Decide how to read the result: sampled accuracy is clearly up (+13 to +16) but greedy is down about 5 in both seeds. Options: (a) proceed to stage A (group size) and report both metrics, (b) first diff the loss against the reference code (zero-variance pruning, sample std), since the reference reports greedy 0.42 -> 0.53, (c) change what the article claims. Needs your call.
+2. Laptop, free: P1 control and the P2-P3 planning on the snapshots now held (base, seed0 step 40/80, seed1 step 80); read the per-question validation answers.
+3. Your review of the code (L1-L3 on advantages.py) when you want it.
