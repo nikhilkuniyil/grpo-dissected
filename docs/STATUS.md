@@ -33,7 +33,18 @@ Harness verified on a real GPU (setup, tests, benchmark). No training run yet: t
 
 - 2026-12-16, after the GPU session (Mac only): added exact-resume checkpoints (`grpo/checkpoint.py`, `--resume`; plan test 10), drift logging on 8 completions per step (`grpo/drift.py`: entropy, KL to a frozen bf16 base, sampled-token probability ratio across one optimiser step), `git_dirty` in run records, and a git repo for this directory. 101 tests pass; the resume tests fail if weights, optimiser state or data order are not restored. Generation in train mode with gradient checkpointing gives the same tokens as eval mode (real model, CPU, one prompt, 30 tokens). The Mac GPU is not bit-deterministic run to run. NOT VERIFIED ON CUDA: everything in this bullet; extra memory of the base copy (estimate 3 GB, so about 36 GB peak); time to write an ~18 GB resume checkpoint. WRITTEN, NOT ACCEPTED.
 
+- 2026-12-17: **Stage R run `R_G8_seed0` finished** (80 steps, G=8, 256 rollouts/step, lr 1e-5, seed 0, commit ac239a0, clean tree; Vast CMP 170HX 64 GB, about 3 h of GPU time including setup and checks). Validation on the same 256 questions (not the test set; one seed; each figure uncertain by about 6 points):
+  - step 0 / 10 / 20 / 30 / 40 / 50 / 60 / 70 / 80 greedy: 43.4 / 32.8 / 30.1 / 38.3 / 39.5 / 44.5 / 44.9 / 39.8 / 42.2 %
+  - same steps, sampled: 27.7 / 27.0 / 23.4 / 34.0 / 34.0 / 39.8 / 39.8 / 37.9 / 39.5 %
+  - Reading: sampled accuracy rose about 12 points and stayed there from step 50; greedy accuracy did not clearly change. Entropy fell from 0.60 to about 0.05-0.15 in the first steps; answers grew to about 250 tokens around step 50 (12% truncated at 512) then shrank to about 160; KL to base about 0.4-0.5 from step 15. Format rate (greedy validation) 99% -> 87% (step 50) -> 96%.
+  - Baseline check: step-0 greedy 43.4% vs the reference's 42.3%, sampled 27.7% vs 21.4% (their grader and split differ).
+  - Snapshots (bf16): checkpoints/R_G8_seed0/step40 and step80 on this Mac, SHA-256 verified against the originals (git-ignored). Resume checkpoint (17 GB) was not copied.
+  - Validation completions were not logged per question, so step-0 vs step-80 cannot yet be compared question by question.
+- GPU resume check (`resume_check_A/B`, results/raw): a run killed after step 3 and resumed continued from its trained weights and the same data order. Exact equality could not be shown: two uninterrupted-equivalent runs already differ from step 2 because CUDA is not bit-deterministic. Exactness is covered by the CPU tests.
+- Found on the pod: this host could not reach huggingface.co; weights were fetched through a mirror that redirects to Hugging Face's file servers, and verified by SHA-256 against the Mac copies. transformers also tried to download GPU kernels at run time; now disabled in `grpo/__init__.py` (the first benchmark did use them).
+
 ## Latest commands and run IDs
+- `.venv/bin/python -m scripts.train configs/stageR_G8_seed0.json` -> results/raw/R_G8_seed0/ (config.json, metrics.jsonl, completions.jsonl, R.log)
 - GPU: `bash scripts/setup_pod.sh`; `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True .venv/bin/python -m scripts.benchmark --force-max-tokens --steps 3 --eval-n 0 --out results/raw/bench_worst.json`; `... -m scripts.benchmark --steps 4 --out results/raw/bench.json` -> results/raw/{bench,bench_worst}.json, bench_worst.log, pod_setup.log, pod_pip_freeze.txt
 - `.venv/bin/python -W ignore -m scripts.run_bandit` (20 seeds, 64 prompts, budget 256, 80 steps, lr 2) -> results/raw/bandit/run_bandit_2026-12-15.txt
 - `.venv/bin/python -W ignore -m scripts.bandit_lr_check` -> results/raw/bandit/lr_check_2026-12-15.txt
