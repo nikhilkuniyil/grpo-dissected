@@ -29,3 +29,13 @@ def test_paired_bootstrap_detects_and_does_not_invent_effects():
     noise = base.copy(); flip = rng.choice(500, 100, replace=False); noise[flip] = 1 - noise[flip]
     _, lo, hi = paired_bootstrap(base, noise)
     assert lo < 0.0 < hi
+
+
+def test_compare_evals_counts_fixed_and_broken():
+    from scripts.compare_evals import compare
+    mk = lambda r: {"name": "x", "n": len(r), "modes": {"greedy": {"reward": r, "accuracy": sum(r) / len(r)}}}
+    a, b = mk([0, 0, 1, 1, 0, 1]), mk([1, 0, 1, 0, 1, 1])
+    c = compare(a, b, "greedy")
+    assert (c["fixed"], c["broken"]) == (2, 1) and c["diff"] == pytest.approx(1 / 6) and c["acc"] == pytest.approx(4 / 6)
+    with pytest.raises(AssertionError):
+        compare(a, mk([1, 0]), "greedy")

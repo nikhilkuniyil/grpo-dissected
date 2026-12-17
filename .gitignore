@@ -16,3 +16,6 @@ data/*.jsonl
 *.pt.tmp
 results/raw/**/completions.jsonl
 results/raw/**/discarded_completions.jsonl
+results/raw/**/val_completions.jsonl
+results/raw/**/discarded_val_completions.jsonl
+results/evals/**/*.jsonl

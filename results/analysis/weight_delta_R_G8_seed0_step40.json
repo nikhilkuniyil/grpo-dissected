@@ -1,0 +1,897 @@
+{
+ "lm_head.weight": {
+  "rel": 0.00107393239159137,
+  "changed": 0.1289929896593094,
+  "numel": 205520896
+ },
+ "model.embed_tokens.weight": {
+  "rel": 0.00021009867487009615,
+  "changed": 0.009390996769070625,
+  "numel": 205520896
+ },
+ "model.layers.0.mlp.down_proj.weight": {
+  "rel": 0.0026381409261375666,
+  "changed": 0.45308852195739746,
+  "numel": 16777216
+ },
+ "model.layers.0.mlp.gate_proj.weight": {
+  "rel": 0.002230286132544279,
+  "changed": 0.37672799825668335,
+  "numel": 16777216
+ },
+ "model.layers.0.mlp.up_proj.weight": {
+  "rel": 0.00270087830722332,
+  "changed": 0.45167475938796997,
+  "numel": 16777216
+ },
+ "model.layers.0.post_attention_layernorm.weight": {
+  "rel": 0.002004355425015092,
+  "changed": 0.169921875,
+  "numel": 2048
+ },
+ "model.layers.0.post_feedforward_layernorm.weight": {
+  "rel": 0.0020508451852947474,
+  "changed": 0.1337890625,
+  "numel": 2048
+ },
+ "model.layers.0.self_attn.k_norm.weight": {
+  "rel": 0.0005419202498160303,
+  "changed": 0.0654296875,
+  "numel": 2048
+ },
+ "model.layers.0.self_attn.k_proj.weight": {
+  "rel": 0.0027248989790678024,
+  "changed": 0.5098578929901123,
+  "numel": 4194304
+ },
+ "model.layers.0.self_attn.o_proj.weight": {
+  "rel": 0.0027054157108068466,
+  "changed": 0.46422624588012695,
+  "numel": 4194304
+ },
+ "model.layers.0.self_attn.q_norm.weight": {
+  "rel": 0.0006863005692139268,
+  "changed": 0.07421875,
+  "numel": 2048
+ },
+ "model.layers.0.self_attn.q_proj.weight": {
+  "rel": 0.0027096921112388372,
+  "changed": 0.5155303478240967,
+  "numel": 4194304
+ },
+ "model.layers.0.self_attn.v_proj.weight": {
+  "rel": 0.002759011695161462,
+  "changed": 0.4662940502166748,
+  "numel": 4194304
+ },
+ "model.layers.1.mlp.down_proj.weight": {
+  "rel": 0.0026674724649637938,
+  "changed": 0.4505659341812134,
+  "numel": 16777216
+ },
+ "model.layers.1.mlp.gate_proj.weight": {
+  "rel": 0.0022457570303231478,
+  "changed": 0.3788072466850281,
+  "numel": 16777216
+ },
+ "model.layers.1.mlp.up_proj.weight": {
+  "rel": 0.0026920377276837826,
+  "changed": 0.4499956965446472,
+  "numel": 16777216
+ },
+ "model.layers.1.post_attention_layernorm.weight": {
+  "rel": 0.0022450292017310858,
+  "changed": 0.1708984375,
+  "numel": 2048
+ },
+ "model.layers.1.post_feedforward_layernorm.weight": {
+  "rel": 0.002179389353841543,
+  "changed": 0.1494140625,
+  "numel": 2048
+ },
+ "model.layers.1.self_attn.k_norm.weight": {
+  "rel": 0.000831036304589361,
+  "changed": 0.04833984375,
+  "numel": 2048
+ },
+ "model.layers.1.self_attn.k_proj.weight": {
+  "rel": 0.0028062500059604645,
+  "changed": 0.5170071125030518,
+  "numel": 4194304
+ },
+ "model.layers.1.self_attn.o_proj.weight": {
+  "rel": 0.0026899706572294235,
+  "changed": 0.46781206130981445,
+  "numel": 4194304
+ },
+ "model.layers.1.self_attn.q_norm.weight": {
+  "rel": 0.0008047766168601811,
+  "changed": 0.0390625,
+  "numel": 2048
+ },
+ "model.layers.1.self_attn.q_proj.weight": {
+  "rel": 0.002815260086208582,
+  "changed": 0.5158088207244873,
+  "numel": 4194304
+ },
+ "model.layers.1.self_attn.v_proj.weight": {
+  "rel": 0.0027197266463190317,
+  "changed": 0.46410536766052246,
+  "numel": 4194304
+ },
+ "model.layers.10.mlp.down_proj.weight": {
+  "rel": 0.0027175506111234426,
+  "changed": 0.4576050043106079,
+  "numel": 16777216
+ },
+ "model.layers.10.mlp.gate_proj.weight": {
+  "rel": 0.0025181015953421593,
+  "changed": 0.45153313875198364,
+  "numel": 16777216
+ },
+ "model.layers.10.mlp.up_proj.weight": {
+  "rel": 0.0026638901326805353,
+  "changed": 0.44942164421081543,
+  "numel": 16777216
+ },
+ "model.layers.10.post_attention_layernorm.weight": {
+  "rel": 0.00217797071672976,
+  "changed": 0.14501953125,
+  "numel": 2048
+ },
+ "model.layers.10.post_feedforward_layernorm.weight": {
+  "rel": 0.0019031092524528503,
+  "changed": 0.14501953125,
+  "numel": 2048
+ },
+ "model.layers.10.self_attn.k_norm.weight": {
+  "rel": 0.0009617274045012891,
+  "changed": 0.02880859375,
+  "numel": 2048
+ },
+ "model.layers.10.self_attn.k_proj.weight": {
+  "rel": 0.002763751894235611,
+  "changed": 0.4750378131866455,
+  "numel": 4194304
+ },
+ "model.layers.10.self_attn.o_proj.weight": {
+  "rel": 0.00271177152171731,
+  "changed": 0.4580843448638916,
+  "numel": 4194304
+ },
+ "model.layers.10.self_attn.q_norm.weight": {
+  "rel": 0.0007762712193652987,
+  "changed": 0.0234375,
+  "numel": 2048
+ },
+ "model.layers.10.self_attn.q_proj.weight": {
+  "rel": 0.0027640906628221273,
+  "changed": 0.47074317932128906,
+  "numel": 4194304
+ },
+ "model.layers.10.self_attn.v_proj.weight": {
+  "rel": 0.002678788499906659,
+  "changed": 0.450852632522583,
+  "numel": 4194304
+ },
+ "model.layers.11.mlp.down_proj.weight": {
+  "rel": 0.002691557863727212,
+  "changed": 0.4525220990180969,
+  "numel": 16777216
+ },
+ "model.layers.11.mlp.gate_proj.weight": {
+  "rel": 0.0025597193744033575,
+  "changed": 0.45179563760757446,
+  "numel": 16777216
+ },
+ "model.layers.11.mlp.up_proj.weight": {
+  "rel": 0.0026403015945106745,
+  "changed": 0.44554632902145386,
+  "numel": 16777216
+ },
+ "model.layers.11.post_attention_layernorm.weight": {
+  "rel": 0.0024688721168786287,
+  "changed": 0.1416015625,
+  "numel": 2048
+ },
+ "model.layers.11.post_feedforward_layernorm.weight": {
+  "rel": 0.0019062085775658488,
+  "changed": 0.150390625,
+  "numel": 2048
+ },
+ "model.layers.11.self_attn.k_norm.weight": {
+  "rel": 0.0008533024229109287,
+  "changed": 0.03271484375,
+  "numel": 2048
+ },
+ "model.layers.11.self_attn.k_proj.weight": {
+  "rel": 0.002812643302604556,
+  "changed": 0.48754024505615234,
+  "numel": 4194304
+ },
+ "model.layers.11.self_attn.o_proj.weight": {
+  "rel": 0.002696534851565957,
+  "changed": 0.4574294090270996,
+  "numel": 4194304
+ },
+ "model.layers.11.self_attn.q_norm.weight": {
+  "rel": 0.0008393325842916965,
+  "changed": 0.0234375,
+  "numel": 2048
+ },
+ "model.layers.11.self_attn.q_proj.weight": {
+  "rel": 0.0027755796909332275,
+  "changed": 0.47637939453125,
+  "numel": 4194304
+ },
+ "model.layers.11.self_attn.v_proj.weight": {
+  "rel": 0.0026510378811508417,
+  "changed": 0.44774293899536133,
+  "numel": 4194304
+ },
+ "model.layers.12.mlp.down_proj.weight": {
+  "rel": 0.0026879580691456795,
+  "changed": 0.4527435898780823,
+  "numel": 16777216
+ },
+ "model.layers.12.mlp.gate_proj.weight": {
+  "rel": 0.0026510083116590977,
+  "changed": 0.45942026376724243,
+  "numel": 16777216
+ },
+ "model.layers.12.mlp.up_proj.weight": {
+  "rel": 0.0026395355816930532,
+  "changed": 0.44626593589782715,
+  "numel": 16777216
+ },
+ "model.layers.12.post_attention_layernorm.weight": {
+  "rel": 0.0017360309138894081,
+  "changed": 0.1162109375,
+  "numel": 2048
+ },
+ "model.layers.12.post_feedforward_layernorm.weight": {
+  "rel": 0.002702124882489443,
+  "changed": 0.17578125,
+  "numel": 2048
+ },
+ "model.layers.12.self_attn.k_norm.weight": {
+  "rel": 0.0008597611449658871,
+  "changed": 0.0322265625,
+  "numel": 2048
+ },
+ "model.layers.12.self_attn.k_proj.weight": {
+  "rel": 0.0028513455763459206,
+  "changed": 0.4953129291534424,
+  "numel": 4194304
+ },
+ "model.layers.12.self_attn.o_proj.weight": {
+  "rel": 0.0027136029675602913,
+  "changed": 0.46111035346984863,
+  "numel": 4194304
+ },
+ "model.layers.12.self_attn.q_norm.weight": {
+  "rel": 0.0008754903101362288,
+  "changed": 0.0263671875,
+  "numel": 2048
+ },
+ "model.layers.12.self_attn.q_proj.weight": {
+  "rel": 0.0028019482269883156,
+  "changed": 0.4787881374359131,
+  "numel": 4194304
+ },
+ "model.layers.12.self_attn.v_proj.weight": {
+  "rel": 0.0026606947649270296,
+  "changed": 0.45035624504089355,
+  "numel": 4194304
+ },
+ "model.layers.13.mlp.down_proj.weight": {
+  "rel": 0.002692318754270673,
+  "changed": 0.4514828324317932,
+  "numel": 16777216
+ },
+ "model.layers.13.mlp.gate_proj.weight": {
+  "rel": 0.002747816499322653,
+  "changed": 0.4645240902900696,
+  "numel": 16777216
+ },
+ "model.layers.13.mlp.up_proj.weight": {
+  "rel": 0.0026648854836821556,
+  "changed": 0.447684645652771,
+  "numel": 16777216
+ },
+ "model.layers.13.post_attention_layernorm.weight": {
+  "rel": 0.0022147088311612606,
+  "changed": 0.09375,
+  "numel": 2048
+ },
+ "model.layers.13.post_feedforward_layernorm.weight": {
+  "rel": 0.0018767215078696609,
+  "changed": 0.1318359375,
+  "numel": 2048
+ },
+ "model.layers.13.self_attn.k_norm.weight": {
+  "rel": 0.0008730298141017556,
+  "changed": 0.03515625,
+  "numel": 2048
+ },
+ "model.layers.13.self_attn.k_proj.weight": {
+  "rel": 0.002846189308911562,
+  "changed": 0.4951319694519043,
+  "numel": 4194304
+ },
+ "model.layers.13.self_attn.o_proj.weight": {
+  "rel": 0.002708407351747155,
+  "changed": 0.4606363773345947,
+  "numel": 4194304
+ },
+ "model.layers.13.self_attn.q_norm.weight": {
+  "rel": 0.0008546916069462895,
+  "changed": 0.0224609375,
+  "numel": 2048
+ },
+ "model.layers.13.self_attn.q_proj.weight": {
+  "rel": 0.0028098798356950283,
+  "changed": 0.48091626167297363,
+  "numel": 4194304
+ },
+ "model.layers.13.self_attn.v_proj.weight": {
+  "rel": 0.002637525089085102,
+  "changed": 0.4499645233154297,
+  "numel": 4194304
+ },
+ "model.layers.14.mlp.down_proj.weight": {
+  "rel": 0.002695606090128422,
+  "changed": 0.45185768604278564,
+  "numel": 16777216
+ },
+ "model.layers.14.mlp.gate_proj.weight": {
+  "rel": 0.0028483017813414335,
+  "changed": 0.47628068923950195,
+  "numel": 16777216
+ },
+ "model.layers.14.mlp.up_proj.weight": {
+  "rel": 0.002669794950634241,
+  "changed": 0.448047399520874,
+  "numel": 16777216
+ },
+ "model.layers.14.post_attention_layernorm.weight": {
+  "rel": 0.002229335717856884,
+  "changed": 0.09521484375,
+  "numel": 2048
+ },
+ "model.layers.14.post_feedforward_layernorm.weight": {
+  "rel": 0.0014180426951497793,
+  "changed": 0.09912109375,
+  "numel": 2048
+ },
+ "model.layers.14.self_attn.k_norm.weight": {
+  "rel": 0.0008683131309226155,
+  "changed": 0.0322265625,
+  "numel": 2048
+ },
+ "model.layers.14.self_attn.k_proj.weight": {
+  "rel": 0.0029654037207365036,
+  "changed": 0.5170102119445801,
+  "numel": 4194304
+ },
+ "model.layers.14.self_attn.o_proj.weight": {
+  "rel": 0.002680952660739422,
+  "changed": 0.4573206901550293,
+  "numel": 4194304
+ },
+ "model.layers.14.self_attn.q_norm.weight": {
+  "rel": 0.0006163722719065845,
+  "changed": 0.02099609375,
+  "numel": 2048
+ },
+ "model.layers.14.self_attn.q_proj.weight": {
+  "rel": 0.0028996095061302185,
+  "changed": 0.495725154876709,
+  "numel": 4194304
+ },
+ "model.layers.14.self_attn.v_proj.weight": {
+  "rel": 0.002669078065082431,
+  "changed": 0.45596981048583984,
+  "numel": 4194304
+ },
+ "model.layers.15.mlp.down_proj.weight": {
+  "rel": 0.002752369036898017,
+  "changed": 0.46483314037323,
+  "numel": 16777216
+ },
+ "model.layers.15.mlp.gate_proj.weight": {
+  "rel": 0.002898185746744275,
+  "changed": 0.48638641834259033,
+  "numel": 16777216
+ },
+ "model.layers.15.mlp.up_proj.weight": {
+  "rel": 0.002670078305527568,
+  "changed": 0.4503108859062195,
+  "numel": 16777216
+ },
+ "model.layers.15.post_attention_layernorm.weight": {
+  "rel": 0.0013571141753345728,
+  "changed": 0.0693359375,
+  "numel": 2048
+ },
+ "model.layers.15.post_feedforward_layernorm.weight": {
+  "rel": 0.001700754975900054,
+  "changed": 0.07470703125,
+  "numel": 2048
+ },
+ "model.layers.15.self_attn.k_norm.weight": {
+  "rel": 0.0008418445358984172,
+  "changed": 0.03857421875,
+  "numel": 2048
+ },
+ "model.layers.15.self_attn.k_proj.weight": {
+  "rel": 0.0028418859001249075,
+  "changed": 0.49239277839660645,
+  "numel": 4194304
+ },
+ "model.layers.15.self_attn.o_proj.weight": {
+  "rel": 0.002734089270234108,
+  "changed": 0.46825456619262695,
+  "numel": 4194304
+ },
+ "model.layers.15.self_attn.q_norm.weight": {
+  "rel": 0.0007581575773656368,
+  "changed": 0.0244140625,
+  "numel": 2048
+ },
+ "model.layers.15.self_attn.q_proj.weight": {
+  "rel": 0.0028368181083351374,
+  "changed": 0.4838829040527344,
+  "numel": 4194304
+ },
+ "model.layers.15.self_attn.v_proj.weight": {
+  "rel": 0.0026773421559482813,
+  "changed": 0.45916128158569336,
+  "numel": 4194304
+ },
+ "model.layers.2.mlp.down_proj.weight": {
+  "rel": 0.002665567444637418,
+  "changed": 0.4486216902732849,
+  "numel": 16777216
+ },
+ "model.layers.2.mlp.gate_proj.weight": {
+  "rel": 0.002318016951903701,
+  "changed": 0.3925110101699829,
+  "numel": 16777216
+ },
+ "model.layers.2.mlp.up_proj.weight": {
+  "rel": 0.0026711109094321728,
+  "changed": 0.44653332233428955,
+  "numel": 16777216
+ },
+ "model.layers.2.post_attention_layernorm.weight": {
+  "rel": 0.002616085112094879,
+  "changed": 0.1796875,
+  "numel": 2048
+ },
+ "model.layers.2.post_feedforward_layernorm.weight": {
+  "rel": 0.0025945657398551702,
+  "changed": 0.1767578125,
+  "numel": 2048
+ },
+ "model.layers.2.self_attn.k_norm.weight": {
+  "rel": 0.0008431081078015268,
+  "changed": 0.025390625,
+  "numel": 2048
+ },
+ "model.layers.2.self_attn.k_proj.weight": {
+  "rel": 0.00281945476308465,
+  "changed": 0.48131871223449707,
+  "numel": 4194304
+ },
+ "model.layers.2.self_attn.o_proj.weight": {
+  "rel": 0.002638544887304306,
+  "changed": 0.4540414810180664,
+  "numel": 4194304
+ },
+ "model.layers.2.self_attn.q_norm.weight": {
+  "rel": 0.0007448539836332202,
+  "changed": 0.021484375,
+  "numel": 2048
+ },
+ "model.layers.2.self_attn.q_proj.weight": {
+  "rel": 0.0028010255191475153,
+  "changed": 0.4775674343109131,
+  "numel": 4194304
+ },
+ "model.layers.2.self_attn.v_proj.weight": {
+  "rel": 0.0026832616422325373,
+  "changed": 0.4538421630859375,
+  "numel": 4194304
+ },
+ "model.layers.3.mlp.down_proj.weight": {
+  "rel": 0.002671198919415474,
+  "changed": 0.44872212409973145,
+  "numel": 16777216
+ },
+ "model.layers.3.mlp.gate_proj.weight": {
+  "rel": 0.0024464393500238657,
+  "changed": 0.4146135449409485,
+  "numel": 16777216
+ },
+ "model.layers.3.mlp.up_proj.weight": {
+  "rel": 0.002665112726390362,
+  "changed": 0.44584524631500244,
+  "numel": 16777216
+ },
+ "model.layers.3.post_attention_layernorm.weight": {
+  "rel": 0.002158970106393099,
+  "changed": 0.15673828125,
+  "numel": 2048
+ },
+ "model.layers.3.post_feedforward_layernorm.weight": {
+  "rel": 0.0020999780390411615,
+  "changed": 0.146484375,
+  "numel": 2048
+ },
+ "model.layers.3.self_attn.k_norm.weight": {
+  "rel": 0.0008269685786217451,
+  "changed": 0.02587890625,
+  "numel": 2048
+ },
+ "model.layers.3.self_attn.k_proj.weight": {
+  "rel": 0.00280641857534647,
+  "changed": 0.47749757766723633,
+  "numel": 4194304
+ },
+ "model.layers.3.self_attn.o_proj.weight": {
+  "rel": 0.002649058820679784,
+  "changed": 0.44852495193481445,
+  "numel": 4194304
+ },
+ "model.layers.3.self_attn.q_norm.weight": {
+  "rel": 0.0008959476836025715,
+  "changed": 0.03369140625,
+  "numel": 2048
+ },
+ "model.layers.3.self_attn.q_proj.weight": {
+  "rel": 0.0027597674634307623,
+  "changed": 0.4755549430847168,
+  "numel": 4194304
+ },
+ "model.layers.3.self_attn.v_proj.weight": {
+  "rel": 0.002646275097504258,
+  "changed": 0.4448823928833008,
+  "numel": 4194304
+ },
+ "model.layers.4.mlp.down_proj.weight": {
+  "rel": 0.002695014700293541,
+  "changed": 0.45194631814956665,
+  "numel": 16777216
+ },
+ "model.layers.4.mlp.gate_proj.weight": {
+  "rel": 0.002476536901667714,
+  "changed": 0.4225337505340576,
+  "numel": 16777216
+ },
+ "model.layers.4.mlp.up_proj.weight": {
+  "rel": 0.002676493488252163,
+  "changed": 0.4481315612792969,
+  "numel": 16777216
+ },
+ "model.layers.4.post_attention_layernorm.weight": {
+  "rel": 0.001991339260712266,
+  "changed": 0.14013671875,
+  "numel": 2048
+ },
+ "model.layers.4.post_feedforward_layernorm.weight": {
+  "rel": 0.0021508075296878815,
+  "changed": 0.17041015625,
+  "numel": 2048
+ },
+ "model.layers.4.self_attn.k_norm.weight": {
+  "rel": 0.0008258075104095042,
+  "changed": 0.02783203125,
+  "numel": 2048
+ },
+ "model.layers.4.self_attn.k_proj.weight": {
+  "rel": 0.0027875227387994528,
+  "changed": 0.484790563583374,
+  "numel": 4194304
+ },
+ "model.layers.4.self_attn.o_proj.weight": {
+  "rel": 0.0026561764534562826,
+  "changed": 0.4542813301086426,
+  "numel": 4194304
+ },
+ "model.layers.4.self_attn.q_norm.weight": {
+  "rel": 0.0007474211743101478,
+  "changed": 0.01953125,
+  "numel": 2048
+ },
+ "model.layers.4.self_attn.q_proj.weight": {
+  "rel": 0.002786056138575077,
+  "changed": 0.478076696395874,
+  "numel": 4194304
+ },
+ "model.layers.4.self_attn.v_proj.weight": {
+  "rel": 0.00262463535182178,
+  "changed": 0.4434089660644531,
+  "numel": 4194304
+ },
+ "model.layers.5.mlp.down_proj.weight": {
+  "rel": 0.002708838088437915,
+  "changed": 0.4546425938606262,
+  "numel": 16777216
+ },
+ "model.layers.5.mlp.gate_proj.weight": {
+  "rel": 0.0024813360068947077,
+  "changed": 0.43295085430145264,
+  "numel": 16777216
+ },
+ "model.layers.5.mlp.up_proj.weight": {
+  "rel": 0.0026829896960407495,
+  "changed": 0.44993656873703003,
+  "numel": 16777216
+ },
+ "model.layers.5.post_attention_layernorm.weight": {
+  "rel": 0.0021287340205162764,
+  "changed": 0.1640625,
+  "numel": 2048
+ },
+ "model.layers.5.post_feedforward_layernorm.weight": {
+  "rel": 0.002421256620436907,
+  "changed": 0.1748046875,
+  "numel": 2048
+ },
+ "model.layers.5.self_attn.k_norm.weight": {
+  "rel": 0.0008586127660237253,
+  "changed": 0.0341796875,
+  "numel": 2048
+ },
+ "model.layers.5.self_attn.k_proj.weight": {
+  "rel": 0.0027423507999628782,
+  "changed": 0.46715688705444336,
+  "numel": 4194304
+ },
+ "model.layers.5.self_attn.o_proj.weight": {
+  "rel": 0.0026810532435774803,
+  "changed": 0.45288777351379395,
+  "numel": 4194304
+ },
+ "model.layers.5.self_attn.q_norm.weight": {
+  "rel": 0.000800667330622673,
+  "changed": 0.0302734375,
+  "numel": 2048
+ },
+ "model.layers.5.self_attn.q_proj.weight": {
+  "rel": 0.002750897314399481,
+  "changed": 0.46935033798217773,
+  "numel": 4194304
+ },
+ "model.layers.5.self_attn.v_proj.weight": {
+  "rel": 0.0026651620864868164,
+  "changed": 0.44845080375671387,
+  "numel": 4194304
+ },
+ "model.layers.6.mlp.down_proj.weight": {
+  "rel": 0.002697192830964923,
+  "changed": 0.4537179470062256,
+  "numel": 16777216
+ },
+ "model.layers.6.mlp.gate_proj.weight": {
+  "rel": 0.0024627172388136387,
+  "changed": 0.4386252164840698,
+  "numel": 16777216
+ },
+ "model.layers.6.mlp.up_proj.weight": {
+  "rel": 0.002657578093931079,
+  "changed": 0.44724124670028687,
+  "numel": 16777216
+ },
+ "model.layers.6.post_attention_layernorm.weight": {
+  "rel": 0.00209352420642972,
+  "changed": 0.16015625,
+  "numel": 2048
+ },
+ "model.layers.6.post_feedforward_layernorm.weight": {
+  "rel": 0.0029034758917987347,
+  "changed": 0.20947265625,
+  "numel": 2048
+ },
+ "model.layers.6.self_attn.k_norm.weight": {
+  "rel": 0.0008434145711362362,
+  "changed": 0.03466796875,
+  "numel": 2048
+ },
+ "model.layers.6.self_attn.k_proj.weight": {
+  "rel": 0.0027824959252029657,
+  "changed": 0.48548269271850586,
+  "numel": 4194304
+ },
+ "model.layers.6.self_attn.o_proj.weight": {
+  "rel": 0.0026871971786022186,
+  "changed": 0.4551963806152344,
+  "numel": 4194304
+ },
+ "model.layers.6.self_attn.q_norm.weight": {
+  "rel": 0.0007827095687389374,
+  "changed": 0.0244140625,
+  "numel": 2048
+ },
+ "model.layers.6.self_attn.q_proj.weight": {
+  "rel": 0.0027980036102235317,
+  "changed": 0.48166823387145996,
+  "numel": 4194304
+ },
+ "model.layers.6.self_attn.v_proj.weight": {
+  "rel": 0.0026595345698297024,
+  "changed": 0.4497992992401123,
+  "numel": 4194304
+ },
+ "model.layers.7.mlp.down_proj.weight": {
+  "rel": 0.0027122017927467823,
+  "changed": 0.45588213205337524,
+  "numel": 16777216
+ },
+ "model.layers.7.mlp.gate_proj.weight": {
+  "rel": 0.0024267348926514387,
+  "changed": 0.43756788969039917,
+  "numel": 16777216
+ },
+ "model.layers.7.mlp.up_proj.weight": {
+  "rel": 0.0026527130976319313,
+  "changed": 0.4467002749443054,
+  "numel": 16777216
+ },
+ "model.layers.7.post_attention_layernorm.weight": {
+  "rel": 0.0020194309763610363,
+  "changed": 0.17724609375,
+  "numel": 2048
+ },
+ "model.layers.7.post_feedforward_layernorm.weight": {
+  "rel": 0.0028639906086027622,
+  "changed": 0.19482421875,
+  "numel": 2048
+ },
+ "model.layers.7.self_attn.k_norm.weight": {
+  "rel": 0.0008253956912085414,
+  "changed": 0.03857421875,
+  "numel": 2048
+ },
+ "model.layers.7.self_attn.k_proj.weight": {
+  "rel": 0.0027399708051234484,
+  "changed": 0.47109222412109375,
+  "numel": 4194304
+ },
+ "model.layers.7.self_attn.o_proj.weight": {
+  "rel": 0.0026826218236237764,
+  "changed": 0.4525153636932373,
+  "numel": 4194304
+ },
+ "model.layers.7.self_attn.q_norm.weight": {
+  "rel": 0.0008940032566897571,
+  "changed": 0.03662109375,
+  "numel": 2048
+ },
+ "model.layers.7.self_attn.q_proj.weight": {
+  "rel": 0.002756212605163455,
+  "changed": 0.4719371795654297,
+  "numel": 4194304
+ },
+ "model.layers.7.self_attn.v_proj.weight": {
+  "rel": 0.002628394402563572,
+  "changed": 0.44426727294921875,
+  "numel": 4194304
+ },
+ "model.layers.8.mlp.down_proj.weight": {
+  "rel": 0.002701947232708335,
+  "changed": 0.4541292190551758,
+  "numel": 16777216
+ },
+ "model.layers.8.mlp.gate_proj.weight": {
+  "rel": 0.002469062339514494,
+  "changed": 0.44132840633392334,
+  "numel": 16777216
+ },
+ "model.layers.8.mlp.up_proj.weight": {
+  "rel": 0.0026502003893256187,
+  "changed": 0.44605720043182373,
+  "numel": 16777216
+ },
+ "model.layers.8.post_attention_layernorm.weight": {
+  "rel": 0.0021989138331264257,
+  "changed": 0.16357421875,
+  "numel": 2048
+ },
+ "model.layers.8.post_feedforward_layernorm.weight": {
+  "rel": 0.002491272520273924,
+  "changed": 0.17333984375,
+  "numel": 2048
+ },
+ "model.layers.8.self_attn.k_norm.weight": {
+  "rel": 0.0009576518787071109,
+  "changed": 0.03564453125,
+  "numel": 2048
+ },
+ "model.layers.8.self_attn.k_proj.weight": {
+  "rel": 0.0028015226125717163,
+  "changed": 0.49208998680114746,
+  "numel": 4194304
+ },
+ "model.layers.8.self_attn.o_proj.weight": {
+  "rel": 0.002693286631256342,
+  "changed": 0.4557783603668213,
+  "numel": 4194304
+ },
+ "model.layers.8.self_attn.q_norm.weight": {
+  "rel": 0.0008148312335833907,
+  "changed": 0.02197265625,
+  "numel": 2048
+ },
+ "model.layers.8.self_attn.q_proj.weight": {
+  "rel": 0.002790190279483795,
+  "changed": 0.4794588088989258,
+  "numel": 4194304
+ },
+ "model.layers.8.self_attn.v_proj.weight": {
+  "rel": 0.0026296284049749374,
+  "changed": 0.4467198848724365,
+  "numel": 4194304
+ },
+ "model.layers.9.mlp.down_proj.weight": {
+  "rel": 0.0027031374629586935,
+  "changed": 0.45520830154418945,
+  "numel": 16777216
+ },
+ "model.layers.9.mlp.gate_proj.weight": {
+  "rel": 0.0025287268217653036,
+  "changed": 0.45192015171051025,
+  "numel": 16777216
+ },
+ "model.layers.9.mlp.up_proj.weight": {
+  "rel": 0.002658149925991893,
+  "changed": 0.44833284616470337,
+  "numel": 16777216
+ },
+ "model.layers.9.post_attention_layernorm.weight": {
+  "rel": 0.0022675972431898117,
+  "changed": 0.162109375,
+  "numel": 2048
+ },
+ "model.layers.9.post_feedforward_layernorm.weight": {
+  "rel": 0.0023376690223813057,
+  "changed": 0.18359375,
+  "numel": 2048
+ },
+ "model.layers.9.self_attn.k_norm.weight": {
+  "rel": 0.0009072928805835545,
+  "changed": 0.0380859375,
+  "numel": 2048
+ },
+ "model.layers.9.self_attn.k_proj.weight": {
+  "rel": 0.0027953998651355505,
+  "changed": 0.4880259037017822,
+  "numel": 4194304
+ },
+ "model.layers.9.self_attn.o_proj.weight": {
+  "rel": 0.0027152427937835455,
+  "changed": 0.46021389961242676,
+  "numel": 4194304
+ },
+ "model.layers.9.self_attn.q_norm.weight": {
+  "rel": 0.0007648842874914408,
+  "changed": 0.02734375,
+  "numel": 2048
+ },
+ "model.layers.9.self_attn.q_proj.weight": {
+  "rel": 0.002777500543743372,
+  "changed": 0.47965049743652344,
+  "numel": 4194304
+ },
+ "model.layers.9.self_attn.v_proj.weight": {
+  "rel": 0.0026328733656555414,
+  "changed": 0.4469008445739746,
+  "numel": 4194304
+ },
+ "model.norm.weight": {
+  "rel": 0.0007087572012096643,
+  "changed": 0.01171875,
+  "numel": 2048
+ }
+}

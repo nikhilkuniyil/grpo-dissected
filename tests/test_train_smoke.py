@@ -51,6 +51,9 @@ def test_loop_runs_logs_and_updates_weights(tmp_path, tiny, tok):
     comps = [json.loads(l) for l in open(d / "completions.jsonl")]
     assert len(comps) == 8 and all(len(c["logprobs"]) == len(c["completion_ids"]) for c in comps)
     assert all(lp <= 0 for c in comps for lp in c["logprobs"])
+    vals = [json.loads(l) for l in open(d / "val_completions.jsonl")]
+    assert {v["step"] for v in vals} == {0, 2} and {v["mode"] for v in vals} == {"greedy", "sample"}
+    assert len(vals) == 2 * 2 * cfg.eval_n and all({"question_index", "text", "reward", "format_ok"} <= set(v) for v in vals)
     env = json.load(open(d / "config.json"))
     assert env["config"]["group_size"] == 2 and "torch" in env["env"]
 

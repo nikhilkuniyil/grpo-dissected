@@ -139,15 +139,17 @@ def train_step(cfg: TrainConfig, model, opt, tok, rows, seed: int, reward_fn: Ca
     return metrics, records
 
 
-def validate(cfg, model, tok, val_rows, reward_fn):
-    """Greedy and sampled accuracy, reported separately."""
-    out = {}
+def validate(cfg, model, tok, val_rows, reward_fn, return_records=False):
+    """Greedy and sampled accuracy, reported separately. With return_records, also every question's completion."""
+    out, records = {}, []
     with autocast(cfg, model), torch.no_grad():
         for mode, key in (("greedy", "val_greedy"), ("sample", "val_sampled")):
             ev = evaluate(model, tok, val_rows[: cfg.eval_n], mode, cfg.max_new_tokens, cfg.eval_batch,
                           seed=cfg.seed, reward_fn=reward_fn)
             out.update({f"{key}_acc": ev["accuracy"], f"{key}_format_rate": ev["format_rate"], f"{key}_len": ev["mean_length"]})
-    return out
+            records += [{"mode": mode, "question_index": i, "text": ev["texts"][i], "reward": ev["reward"][i],
+                         "format_ok": ev["format_ok"][i], "finish": ev["finish"][i]} for i in range(ev["n"])]
+    return (out, records) if return_records else out
 
 
 def train(cfg: TrainConfig, model, tok, train_rows, val_rows, reward_fn: Callable = score,
@@ -169,7 +171,9 @@ def train(cfg: TrainConfig, model, tok, train_rows, val_rows, reward_fn: Callabl
         rng.setstate(st["rng"])
     log = RunLogger(cfg.out_dir, cfg.run_id, asdict(cfg), resume_step=start if resume else None)
     if cfg.eval_every and not resume:
-        log.log({"step": 0, "rollouts_seen": 0, **validate(cfg, model, tok, val_rows, reward_fn)})
+        m0, v0 = validate(cfg, model, tok, val_rows, reward_fn, return_records=True)
+        log.log_val_completions(0, v0)
+        log.log({"step": 0, "rollouts_seen": 0, **m0})
     for step in range(start + 1, cfg.steps + 1):
         if pos + n_prompts > len(order):           # reshuffle at each epoch boundary
             order, pos = rng.sample(range(len(train_rows)), len(train_rows)), 0
@@ -181,7 +185,9 @@ def train(cfg: TrainConfig, model, tok, train_rows, val_rows, reward_fn: Callabl
         if model.device.type == "cuda":
             rec["gpu_mem_gb"] = torch.cuda.max_memory_allocated() / 1e9
         if cfg.eval_every and step % cfg.eval_every == 0:
-            rec.update(validate(cfg, model, tok, val_rows, reward_fn))
+            vm, vrec = validate(cfg, model, tok, val_rows, reward_fn, return_records=True)
+            log.log_val_completions(step, vrec)
+            rec.update(vm)
         log.log_completions([{"step": step, "prompt_index": idx[r.pop("prompt_pos")], **r} for r in records])
         log.log(rec)
         if cfg.checkpoint_dir and step in cfg.save_steps:
