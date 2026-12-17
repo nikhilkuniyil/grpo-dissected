@@ -60,6 +60,8 @@ Toy tabular bandit only (not evidence about LLMs). Learning rate dominates: at l
 - The Vast instance has no persistent volume: copy results off before destroying it.
 - Storage: ~3 GB per bf16 checkpoint.
 ## Next 1-3 tasks
-1. Approve a budget for stage R; first GPU step is a short run with a forced stop and `--resume` to check the items not verified on CUDA. Rent at least 80 GB disk.
-2. You review advantages.py, reward.py, splits.py; mark ACCEPTED or not.
-3. Decide stop-string newlines, zero-variance pruning, checkpoint storage off the machine. TRL cross-check pending (installing TRL needs approval).
+PROPOSED next stage ("R2: is the replication real?"), not yet approved:
+1. Stage R gate NOT met: plan asks for greedy validation >= 0.48 at step 80, we have 0.422 (peak 0.449 at step 60; sampled rose 27.7 -> 39.5). Free checks on the logged completions: the strict grader costs under 0.5 points where an answer tag exists, and a reference-style last-number fallback would rescue only about 0.2-0.5 points of the 3-9% untagged (mostly truncated) answers, so the grader does not explain the gap.
+2. Laptop, free: log per-question validation completions; script to evaluate any snapshot on all 1024 validation questions (paired stats); weight-delta analysis (P1) on step 40/80 vs base.
+3. One GPU session (about 3.5 h): paired full-validation eval of base, step 40, step 80 (about 0.4 h), then stage R seed 1 (about 2.6 h) with per-question validation logging. Then decide: stage A as planned, or diff against the reference code first.
+Measured: one 80-step run takes about 2.6 h wall (99 s/step plus validation), not the 1.7 h projected from the benchmark; core plan from here is about 28 GPU-h.
