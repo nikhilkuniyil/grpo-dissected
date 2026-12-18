@@ -90,3 +90,16 @@ Different:
 Observed trajectories (greedy val): reference rises monotonically 0.42 -> 0.49 (step 10) -> 0.52 (step 40) -> 0.51-0.53 (step 80); response length stays ~110-130 tokens; truncation <2%; entropy 0.72 -> 0.43 (step 10) -> 0.12 (step 80). Ours: 0.43 -> 0.33 (step 10) -> ~0.40-0.45; length grows to 200-250; truncation up to 12%; entropy 0.60 -> 0.26 after ONE update (step 2), 0.16 by step 10; KL to base 0.44 by step 10.
 Reading: our policy moves roughly 4x faster early (KL, entropy) and overshoots, which fits the effective-step-size difference in (1)/(2). This is a hypothesis, NOT yet tested. Grader and group-std differences do not explain it (free regrade showed the grader costs <0.5 pt).
 Proposed cheap test (needs approval, ~1.5-2 GPU-h): 20-step pilots with lr 3e-6 and 1e-6 (and optionally betas 0.95), compare step-10/20 greedy, entropy, KL, length against the reference curve. If one matches, use it as the stage R recipe and rerun R for 2 seeds before stage A.
+
+## LR pilots (GPU session 3, 2026-12-18, pod 87.117.246.209:16677, CMP 170HX; code commit 938da1e; git_dirty=True only because of untracked setup.log/run_pilots.sh/results on the pod)
+Runs: `P_lr3e-6`, `P_lr1e-6` (configs/pilot_lr*.json; 20 steps, seed 0, betas 0.9/0.999, everything else = stage R). Artifacts: results/raw/P_lr3e-6, results/raw/P_lr1e-6, results/raw/pilot_lr*.log. Each ~28 min (about 1 min/step on this pod). Command: `python -m scripts.train configs/pilot_lr3e-6.json`.
+Greedy / sampled validation on the first 256 val questions (single seed, SE about 3 pts, so differences of a few points are noise):
+| step | lr 1e-5 (stage R seed0) | lr 3e-6 | lr 1e-6 | reference (greedy / sampled, 1024 test q) |
+| 0 | 43.4 / 27.7 | 43.4 / 27.7 | 43.4 / 27.7 | 42.3 / 21.4 |
+| 5 | not evaluated | 55.1 / 40.2 | 47.3 / 30.5 | not logged |
+| 10 | 32.8 / 27.0 | 52.0 / 43.8 | 52.0 / 37.9 | 48.8 / 32.3 |
+| 15 | not evaluated | 53.5 / 49.6 | 54.3 / 44.9 | not logged |
+| 20 | 30.1 / 23.4 | 53.5 / 48.0 | 57.0 / 47.7 | 49.2 / 37.4 |
+Answer length stays 100-120 tokens at both lower lrs (lr 1e-5: 200+); entropy at step 2: 0.49 (3e-6), 0.45 (1e-6) vs 0.26 (1e-5).
+Conclusion (pilot-level, one seed): lr 1e-5 with fp32 master weights is too large an effective step here; lr 3e-6 and 1e-6 both reproduce the reference's monotonic greedy rise and stable length. The reference's pure-bf16 weights (which drop most updates) is the probable reason it works at nominal 1e-5. Not tested: betas 0.95 alone (config pilot_lr1e-5_b95.json written, not run), and pure-bf16 replication.
+Next: choose lr (3e-6 suggested: faster early, and the greedy gap in both pilots is gone), rerun stage R for 2 seeds x 80 steps (~1.5 h each on this pod, ~$5 total at the $1.50/h ceiling), then stage A. Needs user approval.
