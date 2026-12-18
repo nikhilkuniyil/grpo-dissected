@@ -78,3 +78,15 @@ Toy tabular bandit only (not evidence about LLMs). Learning rate dominates: at l
 1. Decide how to read the result: sampled accuracy is clearly up (+13 to +16) but greedy is down about 5 in both seeds. Options: (a) proceed to stage A (group size) and report both metrics, (b) first diff the loss against the reference code (zero-variance pruning, sample std), since the reference reports greedy 0.42 -> 0.53, (c) change what the article claims. Needs your call.
 2. Laptop, free: P1 control and the P2-P3 planning on the snapshots now held (base, seed0 step 40/80, seed1 step 80); read the per-question validation answers.
 3. Your review of the code (L1-L3 on advantages.py) when you want it.
+
+## Reference-code diff (laptop only, no GPU; added after commit 9100022)
+Compared our loss/loop with the reference (Helios-YQH/llm-from-scratch, post-training/lm_alignment/grpo.py, scripts/grpo_train.py) and its published per-step metrics (analysis/report_a/e3_3shot_seed0|1/metrics.jsonl, 200 steps, greedy val on 1024 q).
+Same as ours: per-token loss with "sequence" aggregation, on-policy, zero-advantage rows contribute nothing, lr 1e-5, grad clip 1.0, G=8, 256 rollouts/step, T=1.0, 512 max tokens, 3-shot prompt, greedy+sampled validation.
+Different:
+1. **Weights dtype**: reference loads pure bf16 weights (`torch_dtype=bfloat16`) and runs AdamW directly on them. Our own check (scripts/bf16_update_check.py) showed pure bf16 loses 81-99% of lr-1e-5 updates, so the reference's EFFECTIVE step is far smaller than ours (fp32 master weights).
+2. AdamW betas (0.9, 0.95) in reference; ours PyTorch default (0.9, 0.999).
+3. Std: reference sample std (n-1) + eps 1e-6; ours population std + 1e-8 (advantages ~7% larger in ours at G=8).
+4. Reference grader is the lenient CS336/Dr.GRPO one; ours strict. Validation set differs (reference: first 1024 of the test split; ours: held-out train split). Reference runs 200 steps.
+Observed trajectories (greedy val): reference rises monotonically 0.42 -> 0.49 (step 10) -> 0.52 (step 40) -> 0.51-0.53 (step 80); response length stays ~110-130 tokens; truncation <2%; entropy 0.72 -> 0.43 (step 10) -> 0.12 (step 80). Ours: 0.43 -> 0.33 (step 10) -> ~0.40-0.45; length grows to 200-250; truncation up to 12%; entropy 0.60 -> 0.26 after ONE update (step 2), 0.16 by step 10; KL to base 0.44 by step 10.
+Reading: our policy moves roughly 4x faster early (KL, entropy) and overshoots, which fits the effective-step-size difference in (1)/(2). This is a hypothesis, NOT yet tested. Grader and group-std differences do not explain it (free regrade showed the grader costs <0.5 pt).
+Proposed cheap test (needs approval, ~1.5-2 GPU-h): 20-step pilots with lr 3e-6 and 1e-6 (and optionally betas 0.95), compare step-10/20 greedy, entropy, KL, length against the reference curve. If one matches, use it as the stage R recipe and rerun R for 2 seeds before stage A.
