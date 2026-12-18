@@ -34,6 +34,7 @@ class TrainConfig:
     rollouts_per_step: int = 256
     steps: int = 80
     lr: float = 1e-5
+    adam_betas: Sequence[float] = (0.9, 0.999)   # PyTorch default; the reference code uses (0.9, 0.95)
     grad_clip: float = 1.0
     max_new_tokens: int = 512
     advantage: str = "grpo"            # "grpo" (std-normalised) or "centred"
@@ -162,7 +163,7 @@ def train(cfg: TrainConfig, model, tok, train_rows, val_rows, reward_fn: Callabl
         raise ValueError("checkpoint_dir is required for resume checkpoints")
     state_path = Path(cfg.checkpoint_dir) / cfg.run_id / "resume.pt" if cfg.checkpoint_dir else None
     prepare_model(cfg, model)
-    opt = torch.optim.AdamW(model.parameters(), lr=cfg.lr, weight_decay=0.0)
+    opt = torch.optim.AdamW(model.parameters(), lr=cfg.lr, betas=tuple(cfg.adam_betas), weight_decay=0.0)
     rng = random.Random(cfg.seed)
     order, pos, seen, start = [], 0, 0, 0
     if resume:

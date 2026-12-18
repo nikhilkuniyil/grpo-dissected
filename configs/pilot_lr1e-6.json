@@ -1,0 +1,25 @@
+{
+ "run_id": "P_lr1e-6",
+ "seed": 0,
+ "group_size": 8,
+ "rollouts_per_step": 256,
+ "steps": 20,
+ "lr": 1e-06,
+ "grad_clip": 1.0,
+ "max_new_tokens": 512,
+ "advantage": "grpo",
+ "loss_mode": "sequence",
+ "microbatch_size": 8,
+ "autocast_bf16": true,
+ "eval_every": 5,
+ "eval_n": 256,
+ "out_dir": "results/raw",
+ "save_steps": [],
+ "checkpoint_dir": "checkpoints",
+ "resume_every": 0,
+ "kl_sample": 8,
+ "adam_betas": [
+  0.9,
+  0.999
+ ]
+}
