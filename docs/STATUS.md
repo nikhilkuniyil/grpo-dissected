@@ -103,3 +103,15 @@ Greedy / sampled validation on the first 256 val questions (single seed, SE abou
 Answer length stays 100-120 tokens at both lower lrs (lr 1e-5: 200+); entropy at step 2: 0.49 (3e-6), 0.45 (1e-6) vs 0.26 (1e-5).
 Conclusion (pilot-level, one seed): lr 1e-5 with fp32 master weights is too large an effective step here; lr 3e-6 and 1e-6 both reproduce the reference's monotonic greedy rise and stable length. The reference's pure-bf16 weights (which drop most updates) is the probable reason it works at nominal 1e-5. Not tested: betas 0.95 alone (config pilot_lr1e-5_b95.json written, not run), and pure-bf16 replication.
 Next: choose lr (3e-6 suggested: faster early, and the greedy gap in both pilots is gone), rerun stage R for 2 seeds x 80 steps (~1.5 h each on this pod, ~$5 total at the $1.50/h ceiling), then stage A. Needs user approval.
+
+## Stage R2 (lr 3e-6, GPU session 4, 2026-12-18/19, pod 87.117.246.209:25443, CMP 170HX; code commit 46157f1)
+Runs `R2_lr3e-6_seed0`, `R2_lr3e-6_seed1` (configs/stageR2_lr3e-6_seed{0,1}.json; only change from stage R: lr 1e-5 -> 3e-6, resume_every 20, save_steps [80]). Train wall ~1.5 h each (about 1.3 min/step). Command: `python -m scripts.train configs/stageR2_lr3e-6_seed0.json`. Artifacts: results/raw/R2_lr3e-6_seed*/, results/raw/R2_seed*.log, results/raw/R2_evals.log, results/evals/R2_seed*_step80.json.
+**Paired evaluation on all 1024 validation questions (exploratory, one comparison per model):**
+| model | greedy | vs base (paired 95% CI) | fixed / broken | sampled (T=1) | vs base |
+| base | 45.3% | - | - | 23.2% | - |
+| R2 seed0 step80 | 61.1% [58.1, 64.1] | +15.8 [+12.7, +18.9] | 227 / 65 | 53.5% | +30.3 [+27.0, +33.7] |
+| R2 seed1 step80 | 60.4% [57.4, 63.4] | +15.1 [+11.9, +18.4] | 231 / 76 | 56.6% | +33.4 [+30.1, +36.7] |
+(McNemar p < 1e-18 for all four greedy/sampled comparisons; stage R at lr 1e-5 was greedy -5.6 / -4.3.) In-training 256-question greedy at step 80: 63.3 (seed0). Stage R gate (greedy >= ~0.48) MET by both seeds; the reference's own 0.42 -> 0.53 is lower than ours, but eval sets differ (reference: test-split questions, lenient grader; ours: held-out train-split questions, strict grader), so no claim of beating it.
+Conclusion: the stage R failure was the effective step size (lr 1e-5 with fp32 master weights); lr 3e-6 gives a replication. Caveats: untested alternatives (betas 0.95, pure-bf16) so the "bf16 drops updates" explanation remains a hypothesis; 2 seeds; validation questions (not test) used; bf16 snapshot rounding vs in-training eval not checked for R2 (in-training 256-q greedy seed0 63.3 vs snapshot 61.1 on 1024 q, different question counts).
+Decision recorded: stage R's recipe is now lr 3e-6; the lr 1e-5 runs stay in the record as a documented failed/diagnostic arm (old R_G8_seed* dirs).
+Next: stage A (group size G in {2,4,16} x 2 seeds, lr 3e-6) after freezing H1/H2 (user to decide); report greedy AND sampled. Needs approval + new instance (~24 GPU-h at 1.3 min/step is closer to ~13 h total; re-estimate).

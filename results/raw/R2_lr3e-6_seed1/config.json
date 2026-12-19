@@ -1,0 +1,45 @@
+{
+  "run_id": "R2_lr3e-6_seed1",
+  "config": {
+    "run_id": "R2_lr3e-6_seed1",
+    "seed": 1,
+    "group_size": 8,
+    "rollouts_per_step": 256,
+    "steps": 80,
+    "lr": 3e-06,
+    "adam_betas": [
+      0.9,
+      0.999
+    ],
+    "grad_clip": 1.0,
+    "max_new_tokens": 512,
+    "advantage": "grpo",
+    "loss_mode": "sequence",
+    "gen_batch": 64,
+    "microbatch_size": 8,
+    "grad_checkpointing": true,
+    "autocast_bf16": true,
+    "eval_every": 10,
+    "eval_n": 256,
+    "eval_batch": 64,
+    "out_dir": "results/raw",
+    "save_steps": [
+      80
+    ],
+    "checkpoint_dir": "checkpoints",
+    "resume_every": 20,
+    "kl_sample": 8
+  },
+  "env": {
+    "python": "3.12.3",
+    "torch": "2.15.0+cu132",
+    "transformers": "5.27.1",
+    "platform": "Linux-7.0.14-19-pve-x86_64-with-glibc2.39",
+    "command": "/workspace/grpo-study/scripts/train.py configs/stageR2_lr3e-6_seed1.json",
+    "time": "2026-12-18 22:30:25",
+    "gpu": "NVIDIA CMP 170HX",
+    "gpu_mem_gb": 68.1,
+    "git_commit": "46157f1f714a2370ec069508a09d161fd896c3ae",
+    "git_dirty": true
+  }
+}
