@@ -132,3 +132,17 @@ Hypotheses are judged on two-seed means (docs/HYPOTHESES.md); seed 1 is still ru
 | 16 | 55.5% | 49.6% | -5.7 [-8.8, -2.6] |
 Seed-0 reading, one seed only: greedy is not monotone in G (2: 59.2, 4: 56.9, 8: 61.1, 16: 55.5); spread 5.6 points would exceed H2's 3-point band and G=2 is only 2.0 below G=8 (H1 needs >= 3), but seed-to-seed spread at G=8 (61.1 vs 60.4) is the only noise estimate so far and is based on a single pair. Sampled accuracy is flat for G=2/4/8 (53.5-53.7) and lower at G=16 (49.6).
 Artifacts: results/evals/A_G*_seed0_step80.json; training logs and metrics on the pod and in results/raw once downloaded (not yet copied for stage A).
+
+## Stage A complete: verdict on frozen hypotheses (2026-12-19; all 6 runs, code commit dae7920, pod 92.49.17.100:26213)
+Step-80 snapshots, all 1024 validation questions (greedy primary, sampled secondary); G=8 is R2 (same recipe):
+| G | greedy seeds | greedy mean | sampled seeds | sampled mean |
+| 2 | 59.2, 56.0 | 57.6 | 53.6, 48.8 | 51.2 |
+| 4 | 56.9, 62.8 | 59.9 | 53.7, 55.6 | 54.6 |
+| 8 | 61.1, 60.4 | 60.8 | 53.5, 56.6 | 55.1 |
+| 16 | 55.5, 57.7 | 56.6 | 49.6, 54.1 | 51.9 |
+- **H1 (G=2 >= 3 pts below G=8, greedy):** numerically met, difference 3.2 points. The margin over the threshold is 0.2 points, far inside the noise (one model SE ~1.5, seed-to-seed spread up to 5.9 points at G=4), so by the frozen judging rule this is INCONCLUSIVE, leaning in the predicted direction. Sampled difference is 3.9.
+- **H2 (G=4, 8, 16 within 3 pts):** numerically NOT met, spread 4.2 points (G=16 lowest, 56.6; G=8 highest, 60.8; sampled spread 3.2). With seed spread this large it is also not a clean refutation: reported as not supported, inconclusive about a true difference.
+- **Main finding about the design:** the seed-to-seed gap (up to 5.9 points for the same G and recipe) is as large as the effects being tested. Two seeds cannot resolve group-size differences of about 3 points; every G reaches 56-61% greedy from 45.3% (+11 to +16), so the headline is "all group sizes work, ordering unresolved".
+- Diagnostics: share of prompts whose group has mixed rewards (so contribute gradient): G=2 0.23-0.24, G=4 0.43-0.45, G=16 0.67-0.68. Generated tokens per step 33-48k; no run failed (0 tracebacks); truncation 1-4%.
+Artifacts: results/evals/A_G*_seed*_step80.json, results/raw/A_G*/, results/raw/A_G*.log, A_evals.log, A.status, A_sha.txt. Snapshots: only A_G2_seed0 and A_G16_seed0 packs requested (checkpoints/packs/); the other four step-80 models will be lost when the instance is destroyed.
+Options to resolve: more seeds at the extremes (G=2 and G=16 vs G=8, +2 seeds each = 4 runs, ~6 GPU-h), or report as inconclusive. Needs user decision and approval.

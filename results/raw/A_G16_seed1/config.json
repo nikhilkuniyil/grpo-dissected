@@ -1,0 +1,45 @@
+{
+  "run_id": "A_G16_seed1",
+  "config": {
+    "run_id": "A_G16_seed1",
+    "seed": 1,
+    "group_size": 16,
+    "rollouts_per_step": 256,
+    "steps": 80,
+    "lr": 3e-06,
+    "adam_betas": [
+      0.9,
+      0.999
+    ],
+    "grad_clip": 1.0,
+    "max_new_tokens": 512,
+    "advantage": "grpo",
+    "loss_mode": "sequence",
+    "gen_batch": 64,
+    "microbatch_size": 8,
+    "grad_checkpointing": true,
+    "autocast_bf16": true,
+    "eval_every": 10,
+    "eval_n": 256,
+    "eval_batch": 64,
+    "out_dir": "results/raw",
+    "save_steps": [
+      80
+    ],
+    "checkpoint_dir": "checkpoints",
+    "resume_every": 20,
+    "kl_sample": 8
+  },
+  "env": {
+    "python": "3.12.3",
+    "torch": "2.15.0+cu132",
+    "transformers": "5.27.1",
+    "platform": "Linux-6.8.0-155-generic-x86_64-with-glibc2.39",
+    "command": "/workspace/grpo-study/scripts/train.py configs/stageA_G16_seed1.json",
+    "time": "2026-12-19 16:51:53",
+    "gpu": "NVIDIA CMP 170HX",
+    "gpu_mem_gb": 68.1,
+    "git_commit": "dae7920bf484f071b82040847bf7282e72498ada",
+    "git_dirty": true
+  }
+}
