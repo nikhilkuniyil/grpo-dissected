@@ -1,0 +1,23 @@
+{
+ "run_id": "A_G16_seed1",
+ "seed": 1,
+ "group_size": 16,
+ "rollouts_per_step": 256,
+ "steps": 80,
+ "lr": 3e-06,
+ "grad_clip": 1.0,
+ "max_new_tokens": 512,
+ "advantage": "grpo",
+ "loss_mode": "sequence",
+ "microbatch_size": 8,
+ "autocast_bf16": true,
+ "eval_every": 10,
+ "eval_n": 256,
+ "out_dir": "results/raw",
+ "save_steps": [
+  80
+ ],
+ "checkpoint_dir": "checkpoints",
+ "resume_every": 20,
+ "kl_sample": 8
+}
