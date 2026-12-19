@@ -26,7 +26,7 @@ Roughly 45 conditions. Interaction check: compare gain(attn+mlp) with gain(attn)
 - **P2-a**: adding only the attention matrices (q,k,v,o) recovers at least half of A0's greedy gain over base (gain = 61.1 - 45.3 = 15.8 points on the 1024 set).
 - **P2-b**: v and o together recover more of the gain per changed parameter than gate/up/down together (compare gain per million changed entries).
 - **P2-c**: random-sign copies of any selected set recover under 20% of that set's gain.
-- **P2-d**: the dose curve is not linear: alpha = 0.5 recovers well over 50% of the full gain... (alternative: threshold). Stated as exploratory, no cutoff.
+- **P2-d** (exploratory, no cutoff): the dose curve is reported as measured (linear, saturating or threshold-like); no prediction is scored on it.
 A prediction that fails is reported as failed. Nothing is dropped after seeing results.
 
 ## 5. Evaluation protocol
