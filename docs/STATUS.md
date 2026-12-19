@@ -122,3 +122,13 @@ Snapshots: lr 3e-6 seeds 0/1 step 80 (R2) and lr 1e-5 seeds 0/1 step 80 (R). 112
 - **Not an even spread in kind.** Size of change is even across layers/components (rel ~1.7e-3 at lr 3e-6, ~3.1e-3 at 1e-5; 27% / 50% of entries changed), but the seed-agreement drifts mildly with depth (layer 0: 0.37, layer 15: 0.30 at lr 3e-6) and is highest for v_proj/o_proj (0.34).
 - **Mild low-rank enrichment, nowhere near dominant.** Top singular direction holds 2-4% of the change's squared norm (random-sign copy: 0.1-0.4%), top 16 hold 7-12% (random: 2-3%); largest in v_proj/o_proj. Most of the change is still noise-like.
 - Reading: GRPO moves weights partly along a seed-independent direction, with extra concentration in attention value/output projections. This is a descriptive result on 2 seeds and one step; it does not say which directions matter functionally (needs P2 component transplant / P3 patching). Caveats: bf16 snapshot rounding drops sub-step changes and quantises the rest (changed fractions undercounted); the shuffle control keeps magnitudes, so it only tests sign agreement and singular-value concentration.
+
+## Stage A, seed 0 only (PROVISIONAL, 2026-12-19; pod 92.49.17.100:26213; configs/stageA_G{2,4,16}_seed0.json; code commit dae7920)
+Hypotheses are judged on two-seed means (docs/HYPOTHESES.md); seed 1 is still running, so NO hypothesis verdict yet. Step-80 snapshots, all 1024 validation questions:
+| G | greedy | sampled | greedy vs G=8 (paired 95% CI) |
+| 2 | 59.2% | 53.6% | -2.0 [-5.0, +1.0] |
+| 4 | 56.9% | 53.7% | -4.2 [-7.4, -1.0] |
+| 8 (R2) | 61.1% | 53.5% | - |
+| 16 | 55.5% | 49.6% | -5.7 [-8.8, -2.6] |
+Seed-0 reading, one seed only: greedy is not monotone in G (2: 59.2, 4: 56.9, 8: 61.1, 16: 55.5); spread 5.6 points would exceed H2's 3-point band and G=2 is only 2.0 below G=8 (H1 needs >= 3), but seed-to-seed spread at G=8 (61.1 vs 60.4) is the only noise estimate so far and is based on a single pair. Sampled accuracy is flat for G=2/4/8 (53.5-53.7) and lower at G=16 (49.6).
+Artifacts: results/evals/A_G*_seed0_step80.json; training logs and metrics on the pod and in results/raw once downloaded (not yet copied for stage A).
