@@ -6,7 +6,7 @@ Status values: PROPOSED, FROZEN (prediction written before results), RUNNING, DO
 | ID | Experiment | Status | Prediction | Cost |
 |---|---|---|---|---|
 | R | G=8 replication, 2 seeds | PROPOSED | Greedy val about 0.42 to about 0.53 over 80 steps (reference run) | ~6 GPU-h |
-| A | G in {2,4,16} x 2 seeds | PROPOSED | H1: G=2 at least 3 pts below G=8. H2: G=4/8/16 within 3 pts | ~18 GPU-h |
+| A | G in {2,4,16} x 2 seeds | HYPOTHESES FROZEN (docs/HYPOTHESES.md), not started | H1: G=2 at least 3 pts below G=8. H2: G=4/8/16 within 3 pts | ~18 GPU-h |
 | B | Broken on purpose, 1 seed: (a) prompt mismatch, (b) right padding, (c) format-only reward | PROPOSED | Not yet written | ~9 GPU-h |
 | C1 | Third seed for A | OPTIONAL | | |
 | C2 | Centred advantage at G=2,4,8,16 | OPTIONAL | At G=2 identical to GRPO up to factor 2 | |
