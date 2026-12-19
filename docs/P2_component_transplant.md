@@ -46,3 +46,6 @@ A prediction that fails is reported as failed. Nothing is dropped after seeing r
 
 ## 8. First step if approved
 Step 0 only (about 1 h): add the device argument, write transplant.py with tests, benchmark MPS speed on 64 questions, run the noise-floor anchors. Then report before launching the full screen.
+
+## Step 0 result (2026-12-19): the laptop cannot run the screen
+The MPS benchmark (base model, 64 validation questions, greedy, bf16, batch 32) had not finished after 27 minutes and was stopped. The GPU did all 1024 greedy questions in about 160-200 s. Extrapolating, one 256-question greedy+sampled condition would take hours on the Mac, so a 45-condition screen is infeasible there. Decision needed: run the screen on a GPU (estimated 1.5-2 h, about $2-3 at the $1.50/h ceiling; cost per condition on the GPU is about 2-3 min for 256 questions both modes plus a few seconds to rebuild weights) and needs a fresh instance and approval. Noise-floor anchors (base twice, A0 vs the existing GPU result on the same questions) would be run on that instance first. Predictions P2-a to P2-c remain frozen as written above. scripts/transplant.py and its 7 tests are done and device-agnostic (picks cuda when available).
