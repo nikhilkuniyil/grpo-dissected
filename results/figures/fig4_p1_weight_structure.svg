@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" width="920" height="380" style="background:#ffffff;font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
-<text x="460.0" y="24" text-anchor="middle" font-size="15.5" font-weight="700" fill="#111827">Figure 4: P1 Weight-Delta Geometry — Shared Cross-Seed Direction vs. Random-Sign Control</text>
+<text x="460.0" y="24" text-anchor="middle" font-size="15.5" font-weight="700" fill="#111827">Weight-Delta Geometry: Shared Cross-Seed Direction vs. Random-Sign Control</text>
 <text x="255.0" y="52.0" text-anchor="middle" font-size="13.5" font-weight="600" fill="#111827">A. Cross-Seed Weight Cosine by Depth</text>
 <line x1="70" y1="303.0" x2="440" y2="303.0" stroke="#e5e7eb" stroke-width="1"/>
 <text x="62" y="307.0" text-anchor="end" font-size="11" fill="#6b7280">0.00</text>

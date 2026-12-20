@@ -133,7 +133,7 @@ def fig1_lr_diagnosis():
 def fig2_group_size_kl():
     w, h = 920, 390
     body = []
-    body.append(f'<text x="{w/2}" y="24" text-anchor="middle" font-size="15.5" font-weight="700" fill="{TEXT}">Figure 2: Group Size G (Fixed 256 Rollouts/Step) and Seed-Level KL Drift</text>')
+    body.append(f'<text x="{w/2}" y="24" text-anchor="middle" font-size="15.5" font-weight="700" fill="{TEXT}">Group Size G (Fixed 256 Rollouts/Step) and Seed-Level KL Drift</text>')
     ef = json.loads((ANAL / "exp_f_summary.json").read_text())
 
     # Panel A: G in {2,4,8,16} greedy & sampled on 1024 val
@@ -220,7 +220,7 @@ def fig2_group_size_kl():
 def fig3_passk_frontier():
     w, h = 680, 380
     body = []
-    body.append(f'<text x="{w/2}" y="24" text-anchor="middle" font-size="15.5" font-weight="700" fill="{TEXT}">Figure 3: P7 Create vs. Elicit — Unbiased pass@k Frontier (n=256 Val, K=32)</text>')
+    body.append(f'<text x="{w/2}" y="24" text-anchor="middle" font-size="15.5" font-weight="700" fill="{TEXT}">Create vs. Elicit: Unbiased pass@k Frontier (n=256 Val, K=32)</text>')
     b = json.loads((INTERP / "passk_base_n256_K32.json").read_text())
     r = json.loads((INTERP / "passk_R2_seed0_n256_K32.json").read_text())
 
@@ -263,7 +263,7 @@ def fig3_passk_frontier():
 def fig4_p1_weight_structure():
     w, h = 920, 380
     body = []
-    body.append(f'<text x="{w/2}" y="24" text-anchor="middle" font-size="15.5" font-weight="700" fill="{TEXT}">Figure 4: P1 Weight-Delta Geometry — Shared Cross-Seed Direction vs. Random-Sign Control</text>')
+    body.append(f'<text x="{w/2}" y="24" text-anchor="middle" font-size="15.5" font-weight="700" fill="{TEXT}">Weight-Delta Geometry: Shared Cross-Seed Direction vs. Random-Sign Control</text>')
     ws = json.loads((ANAL / "weight_structure.json").read_text())
 
     by_layer_3 = {l: [] for l in range(16)}
@@ -331,7 +331,7 @@ def fig4_p1_weight_structure():
 def fig5_p2_transplants_1024():
     w, h = 960, 440
     body = []
-    body.append(f'<text x="{w/2}" y="24" text-anchor="middle" font-size="15.5" font-weight="700" fill="{TEXT}">Figure 5: P2 Causal Component Transplants (Confirmed n=1024 Val) &amp; Dose Phase Transition</text>')
+    body.append(f'<text x="{w/2}" y="24" text-anchor="middle" font-size="15.5" font-weight="700" fill="{TEXT}">Causal Component Transplants (n=1,024 Val) &amp; Dose Phase Transition</text>')
     p1024 = json.loads((ANAL / "p2_confirm1024_summary.json").read_text())
     p256 = json.loads((ANAL / "p2_summary.json").read_text())
     by1024 = {r["key"]: r for r in p1024["table"]}
@@ -409,7 +409,7 @@ def fig5_p2_transplants_1024():
 def fig6_p5_solvability_probes():
     w, h = 760, 400
     body = []
-    body.append(f'<text x="{w/2}" y="24" text-anchor="middle" font-size="15.5" font-weight="700" fill="{TEXT}">Figure 6: P5 Linear Solvability Probes (Last Prompt Token, 5-Fold Nested-CV Ridge)</text>')
+    body.append(f'<text x="{w/2}" y="24" text-anchor="middle" font-size="15.5" font-weight="700" fill="{TEXT}">Linear Solvability Probes (Last Prompt Token, 5-Fold Nested-CV Ridge)</text>')
     pb = json.loads((INTERP / "probe_base_on_basepass_n256.json").read_text())
     pr = json.loads((INTERP / "probe_R2_on_R2pass_n256.json").read_text())
     pc = json.loads((INTERP / "probe_base_on_R2pass_n256.json").read_text())

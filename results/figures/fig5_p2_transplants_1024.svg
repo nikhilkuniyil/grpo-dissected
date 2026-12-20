@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" style="background:#ffffff;font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
-<text x="480.0" y="24" text-anchor="middle" font-size="15.5" font-weight="700" fill="#111827">Figure 5: P2 Causal Component Transplants (Confirmed n=1024 Val) &amp; Dose Phase Transition</text>
+<text x="480.0" y="24" text-anchor="middle" font-size="15.5" font-weight="700" fill="#111827">Causal Component Transplants (n=1,024 Val) &amp; Dose Phase Transition</text>
 <text x="357.5" y="48" text-anchor="middle" font-size="13" font-weight="600" fill="#111827">A. Greedy Accuracy (All 1024 Val Questions)</text>
 <line x1="185.0" y1="62" x2="185.0" y2="387" stroke="#e5e7eb" stroke-width="1"/>
 <text x="185.0" y="403" text-anchor="middle" font-size="10.5" fill="#6b7280">40%</text>
