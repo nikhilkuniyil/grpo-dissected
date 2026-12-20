@@ -146,3 +146,31 @@ Step-80 snapshots, all 1024 validation questions (greedy primary, sampled second
 - Diagnostics: share of prompts whose group has mixed rewards (so contribute gradient): G=2 0.23-0.24, G=4 0.43-0.45, G=16 0.67-0.68. Generated tokens per step 33-48k; no run failed (0 tracebacks); truncation 1-4%.
 Artifacts: results/evals/A_G*_seed*_step80.json, results/raw/A_G*/, results/raw/A_G*.log, A_evals.log, A.status, A_sha.txt. Snapshots: only A_G2_seed0 and A_G16_seed0 packs requested (checkpoints/packs/); the other four step-80 models will be lost when the instance is destroyed.
 Options to resolve: more seeds at the extremes (G=2 and G=16 vs G=8, +2 seeds each = 4 runs, ~6 GPU-h), or report as inconclusive. Needs user decision and approval.
+
+
+## Experiment F, P2 (confirmed n=1024), P7 (pass@32), and P5 (probes) (2026-12-19; pod 87.117.246.209:17009, CMP 170HX 64 GB)
+- **Experiment F (Mac, free; `scripts/analyze_logs.py` -> `results/analysis/exp_f_summary.json`):**
+  - Stage A's 5.9-pt seed spread at G=4 tracks KL/length drift: `A_G4_s0` (56.9% greedy) drifted to KL@80=0.488 and 3.86M tokens (matching the failed lr=1e-5 regime), while `A_G4_s1` stayed at KL@80=0.158 and hit 62.8%.
+  - Across all 10 runs, wrong answers average 50–70 tokens longer than correct answers.
+  - Fixed-question pairwise Jaccard across healthy lr=3e-6 runs is 0.43–0.49 (vs 0.33 vs lr=1e-5); 48 of 560 base-greedy-wrong questions are fixed by all 8 healthy runs.
+- **P2 Component Transplant (screen 45 conditions at n=256 + 13-condition confirmation on all 1024 validation questions; `results/analysis/p2_summary.json`, `results/analysis/p2_confirm1024_summary.json`):**
+  - Noise floor (n=256): base rerun matched base exactly (+0.00 pts, 45.31% greedy / 27.73% sample).
+  - **Confirmed n=1024 anchors (`batch=64`):** base 45.80% greedy / 23.05% sample; A0 full 59.96% (+14.16 pts) / 52.64% (+29.59 pts). (Note: 0.5–1.2 pt shift vs earlier `eval_snapshot.py` batch=32 run due to CUDA non-determinism on greedy near-ties; all comparisons below are paired inside the same batch=64 harness.)
+  - **Frozen predictions on n=1024 — ALL THREE MET:**
+    - **P2-a (`add:attn` >= 50% of full greedy gain):** MET — **99.3%** (59.86%, +14.06 pts, 95% CI [+10.94, +17.19], McNemar p=8.4e-19). `add:mlp` = 61.52% (+15.72 pts, 111.0%); attention and MLP are sub-additive / redundant.
+    - **P2-b (`v+o` > `MLP` per changed parameter):** MET by **4.40x** (`v_proj+o_proj`: +11.52 pts / 134.2M = 0.0859 pts/M vs `MLP`: +15.72 pts / 805.3M = 0.0195 pts/M).
+    - **P2-c (`add:all@random` < 20% of full gain):** MET — **5.5%** (46.58%, +0.78 pts, CI [-0.49, +2.05], p=0.28). All four n=256 random-sign controls were also <= 6.5%.
+    - **P2-d (dose curve, exploratory):** Sharp threshold between alpha=0.25 (48.44%, +2.64 pts) and alpha=0.50 (60.94%, +15.14 pts; jump +12.50 pts, p=8.0e-17), saturating at full (59.96%, p=0.53 vs alpha=0.5).
+  - **Headline depth-localization discovery (confirmed n=1024):**
+    - `add:all@layers=0-4`: 61.04% greedy (+15.23 pts = 107.6% of full; vs full p=0.51), sample 42.48%.
+    - `knock:all@layers=0-4`: drops to 56.05% (-3.91 pts vs full, CI [-6.54, -1.37], p=0.0041).
+    - `add:all@layers=10-15`: 48.05% greedy (+2.25 pts vs base, CI [-0.49, +4.88], p=0.115 n.s.), while sampled jumps +13.9 pts (23.05% -> 36.91%).
+    - `knock:all@layers=10-15`: **63.67% greedy (+3.71 pts ABOVE full A0, CI [+1.17, +6.25], McNemar p=0.0057)**, sample 53.61%!
+    - Cross-seed replication (A1 / R2_seed1, n=256): `add:attn` 59.4%, `add:mlp` 61.3%, `add:v+o` 55.1% vs `A1_full` 56.6%.
+- **P7 Create vs. Elicit (`scripts/eval_passk.py`, n=256, K=32, T=1.0; `results/interp/passk_{base,R2_seed0}_n256_K32.json`):**
+  - `base` pass@1/2/4/8/16/32: 22.0 / 33.9 / 46.8 / 58.9 / 69.3 / **77.0%**.
+  - `R2_seed0` pass@1/2/4/8/16/32: 54.7 / 65.1 / 73.3 / 79.1 / 84.0 / **88.3%** (+11.3 pts at pass@32).
+  - Per-question: 214/256 improved, 16 worsened, 26 tied; 39 questions at base=0/32 are solved by R2_seed0 vs 10 lost (caveat: 0/32 bounds p_base <= ~9% rather than proving p_base=0).
+- **P5 Prompt-End Solvability Probe (`scripts/extract_prompt_acts.py`, `scripts/probe_passrate.py`, n=256, 5-fold nested-CV ridge + 3 shuffled controls; `results/interp/probe_*.json`):**
+  - Both `base` and `R2_seed0` linearly encode upcoming pass rate before generating a token, peaking at Layer 10 (R^2=0.31, r=0.57 vs R^2=-0.03 to -0.01 shuffled).
+  - Controlling for the exact same target (`R2_seed0` pass rate), `base` activations wash out in Layers 14–16 (R^2=0.148, 0.153, 0.069) whereas `R2_seed0` preserves the signal (R^2=0.247, 0.281, 0.207; +0.10 to +0.14 R^2, 3x at final Layer 16).

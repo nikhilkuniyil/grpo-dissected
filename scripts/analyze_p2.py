@@ -114,22 +114,23 @@ def main():
             "delta_pts": by_key["A0_add-attn"]["delta_greedy"] * 100,
             "met_numerically": rec >= 50.0,
         }
-    if "A0_add-v_proj+o_proj" in by_key and "A0_add-mlp" in by_key:
-        vo_per_m = (by_key["A0_add-v_proj+o_proj"]["delta_greedy"] * 100) / PARAM_COUNTS_M["v_proj,o_proj"]
+    if "A0_add-v_proj_o_proj" in by_key and "A0_add-mlp" in by_key:
+        vo_per_m = (by_key["A0_add-v_proj_o_proj"]["delta_greedy"] * 100) / PARAM_COUNTS_M["v_proj,o_proj"]
         mlp_per_m = (by_key["A0_add-mlp"]["delta_greedy"] * 100) / PARAM_COUNTS_M["mlp"]
         verdicts["P2-b"] = {
             "prediction": "v+o gives more greedy gain per changed param than MLP (gate+up+down)",
             "vo_pts_per_Mparam": vo_per_m,
             "mlp_pts_per_Mparam": mlp_per_m,
-            "vo_delta_pts": by_key["A0_add-v_proj+o_proj"]["delta_greedy"] * 100,
+            "vo_delta_pts": by_key["A0_add-v_proj_o_proj"]["delta_greedy"] * 100,
             "mlp_delta_pts": by_key["A0_add-mlp"]["delta_greedy"] * 100,
+            "ratio_vo_over_mlp": vo_per_m / mlp_per_m if abs(mlp_per_m) > 1e-9 else float("nan"),
             "met_numerically": vo_per_m > mlp_per_m,
         }
     rand_checks = {}
     for base_k, rand_k in [
         ("A0_add-attn", "A0_add-attn__random"),
         ("A0_add-mlp", "A0_add-mlp__random"),
-        ("A0_add-v_proj+o_proj", "A0_add-v_proj+o_proj__random"),
+        ("A0_add-v_proj_o_proj", "A0_add-v_proj_o_proj__random"),
         ("A0_full", "A0_add-all__random"),
     ]:
         if base_k in by_key and rand_k in by_key:
