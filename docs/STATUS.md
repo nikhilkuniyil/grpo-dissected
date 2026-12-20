@@ -174,3 +174,15 @@ Options to resolve: more seeds at the extremes (G=2 and G=16 vs G=8, +2 seeds ea
 - **P5 Prompt-End Solvability Probe (`scripts/extract_prompt_acts.py`, `scripts/probe_passrate.py`, n=256, 5-fold nested-CV ridge + 3 shuffled controls; `results/interp/probe_*.json`):**
   - Both `base` and `R2_seed0` linearly encode upcoming pass rate before generating a token, peaking at Layer 10 (R^2=0.31, r=0.57 vs R^2=-0.03 to -0.01 shuffled).
   - Controlling for the exact same target (`R2_seed0` pass rate), `base` activations wash out in Layers 14–16 (R^2=0.148, 0.153, 0.069) whereas `R2_seed0` preserves the signal (R^2=0.247, 0.281, 0.207; +0.10 to +0.14 R^2, 3x at final Layer 16).
+
+
+## One-time held-out GSM8K test split evaluation (2026-12-20; `data/test.jsonl`, n=1319, batch=64, `results/test_evals/`)
+Evaluated ONCE at the end of the study (pod 87.117.246.209:17009, CMP 170HX):
+| Model | Greedy (n=1319) | vs base (95% CI) | Sampled (T=1) | Greedy trunc / len |
+|---|---:|---|---:|---:|
+| `base` | 40.64% | — | 21.38% | 1.9% / 99.8 |
+| `R2_seed0` (`full`) | 53.30% | +12.66 [+10.08, +15.39], p=9.5e-20 | 48.98% | 2.7% / 126.9 |
+| `R2_seed0` (`knock:layers=10-15`) | 55.65% | +15.01 (+2.35 vs full, CI [+0.08, +4.62], p=0.051) | 46.25% | 2.6% / 128.3 |
+| `R2_seed1` (`full`) | 55.04% | +14.40 [+11.68, +17.29], p=1.1e-22 | 51.02% | 4.3% / 187.8 |
+| `R2_seed1` (`knock:layers=10-15`) | 56.94% | +16.30 (+1.90 vs full, CI [-0.38, +4.17], p=0.125) | 49.43% | 2.9% / 176.2 |
+Reading: GRPO (lr=3e-6, G=8) lifts held-out test greedy accuracy by +12.7 / +14.4 pts and sampled by +27.6 / +29.6 pts. Reverting late layers 10–15 to base generalizes in the same direction on both seeds (+2.35 / +1.90 pts greedy; -2.7 / -1.6 pts sampled), confirming the val-set trade-off: early/mid layers carry greedy reasoning while late layers sharpen sampling at a slight greedy cost.

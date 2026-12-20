@@ -135,6 +135,7 @@ def main():
     ap.add_argument("--src-name", default=None, help="label stored in the output (default: dir name)")
     ap.add_argument("--cond", action="append", required=True)
     ap.add_argument("-n", type=int, default=256)
+    ap.add_argument("--data", default="data/val.jsonl")
     ap.add_argument("--modes", default="greedy,sample")
     ap.add_argument("--batch", type=int, default=32)
     ap.add_argument("--device", default="auto")
@@ -144,7 +145,7 @@ def main():
     ap.add_argument("--seed", type=int, default=0)
     a = ap.parse_args()
     dev = a.device if a.device != "auto" else ("cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu")
-    rows = [json.loads(l) for l in open("data/val.jsonl")][: a.n]
+    rows = [json.loads(l) for l in open(a.data)][: a.n]
     tok = AutoTokenizer.from_pretrained(MODEL_REPO, revision=MODEL_REV)
     base, src = load_base_sd(), load_sd(Path(a.src) / "model.safetensors")
     model = AutoModelForCausalLM.from_pretrained(MODEL_REPO, revision=MODEL_REV, dtype=torch.bfloat16).to(dev).eval()
