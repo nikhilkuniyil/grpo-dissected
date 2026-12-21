@@ -234,7 +234,7 @@ def fig3_passk_frontier():
     x0, y0, pw, ph = 75, 62, 560, 245
     xticks = [(math.log2(k) / 5.0, f"k={k}") for k in ks]
     yticks = [((v - 10) / 85.0, f"{v}%") for v in range(10, 96, 15)]
-    draw_axes(body, x0, y0, pw, ph, xticks, yticks, "Number of samples k (log2 scale, T=1.0)", "Unbiased pass@k accuracy", "Base OLMo-2-1B vs. GRPO (R2_seed0)")
+    draw_axes(body, x0, y0, pw, ph, xticks, yticks, "Number of samples k (log2 scale, T=1.0)", "Unbiased pass@k accuracy", "Base OLMo-2-1B vs. GRPO (lr=3e-6, G=8, seed 0)")
 
     b_pts = [(x0 + pw * (math.log2(k) / 5.0), y0 + ph * (1.0 - (b["pass_at_k"][str(k)] * 100 - 10) / 85.0)) for k in ks]
     r_pts = [(x0 + pw * (math.log2(k) / 5.0), y0 + ph * (1.0 - (r["pass_at_k"][str(k)] * 100 - 10) / 85.0)) for k in ks]
@@ -253,15 +253,15 @@ def fig3_passk_frontier():
         body.append(f'<text x="{bx:.1f}" y="{by+16:.1f}" text-anchor="middle" font-size="10.5" fill="{C_SLATE}">{bv:.1f}%</text>')
         body.append(f'<text x="{rx:.1f}" y="{ry-10:.1f}" text-anchor="middle" font-size="10.5" font-weight="600" fill="{C_BLUE}">{rv:.1f}%</text>')
 
-    # Gap callouts at k=1 and k=32
+    # Gap callouts at k=1 and k=32 (placed cleanly inside the shaded gap)
     body.append(f'<text x="{r_pts[0][0]+14:.1f}" y="{(r_pts[0][1]+b_pts[0][1])/2:.1f}" font-size="11" font-weight="700" fill="{C_GREEN}">+32.6 pts</text>')
-    body.append(f'<text x="{r_pts[-1][0]-10:.1f}" y="{(r_pts[-1][1]+b_pts[-1][1])/2+4:.1f}" text-anchor="end" font-size="11" font-weight="700" fill="{C_GREEN}">+11.3 pts at pass@32</text>')
+    body.append(f'<text x="{r_pts[-1][0]-33:.1f}" y="{(r_pts[-1][1]+b_pts[-1][1])/2+16:.1f}" text-anchor="end" font-size="11" font-weight="700" fill="{C_GREEN}">+11.3 pts at pass@32</text>')
 
     # Legend
-    body.append(f'<line x1="150" y1="358" x2="176" y2="358" stroke="{C_BLUE}" stroke-width="2.8"/>')
-    body.append(f'<text x="182" y="362" font-size="11.5" fill="{TEXT}">R2_seed0 (GRPO, lr=3e-6)</text>')
-    body.append(f'<line x1="370" y1="358" x2="396" y2="358" stroke="{C_SLATE}" stroke-width="2.4" stroke-dasharray="5,3"/>')
-    body.append(f'<text x="402" y="362" font-size="11.5" fill="{TEXT}">Base OLMo-2-0425-1B</text>')
+    body.append(f'<line x1="125" y1="358" x2="151" y2="358" stroke="{C_BLUE}" stroke-width="2.8"/>')
+    body.append(f'<text x="157" y="362" font-size="11.5" fill="{TEXT}">GRPO (lr=3e-6, G=8, seed 0)</text>')
+    body.append(f'<line x1="385" y1="358" x2="411" y2="358" stroke="{C_SLATE}" stroke-width="2.4" stroke-dasharray="5,3"/>')
+    body.append(f'<text x="417" y="362" font-size="11.5" fill="{TEXT}">Base OLMo-2-0425-1B</text>')
 
     (FIG / "fig3_passk_frontier.svg").write_text(svg_wrap(w, h, body))
 
