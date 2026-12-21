@@ -142,7 +142,7 @@ def fig2_group_size_kl():
     gx = {2: 0.12, 4: 0.37, 8: 0.63, 16: 0.88}
     xticks = [(gx[g], f"G={g}") for g in gs]
     yticks = [((v - 40) / 26.0, f"{v}%") for v in range(40, 67, 5)]
-    draw_axes(body, x0, y0, pw, ph, xticks, yticks, "Group size G (256/G prompts/step)", "1024-val accuracy", "A. Stage A Accuracy by Group Size (2 Seeds)")
+    draw_axes(body, x0, y0, pw, ph, xticks, yticks, "Group size G (256/G prompts/step)", "1024-val accuracy", "A. Accuracy by Group Size (2 Seeds)")
 
     # Base greedy line (45.3%)
     yb = y0 + ph * (1.0 - (45.31 - 40) / 26.0)
@@ -187,25 +187,31 @@ def fig2_group_size_kl():
     yticks_b = [((v - 35) / 30.0, f"{v}%") for v in range(35, 66, 5)]
     draw_axes(body, x1, y1, pw, ph, xticks_b, yticks_b, "Step-80 KL to base [nats]", "1024-val greedy accuracy", "B. KL Drift Explains Seed Variance (All 10 Runs)")
 
+    label_meta = {
+        "A_G4_s1": ("G=4 seed 1", 8, -6, "start"),
+        "R2_G8_s0": ("G=8 seed 0", 8, -4, "start"),
+        "A_G16_s0": ("G=16 seed 0", 8, 12, "start"),
+        "A_G4_s0": ("G=4 seed 0", -8, -8, "end"),
+        "R_lr1e-5_s0": ("lr=1e-5 seed 0", -8, 4, "end"),
+    }
     for label, tr in ef["training"].items():
         kl = tr["kl_s80"]
         acc = ef["evals"]["per_model"][label]["greedy_acc"] * 100
         px = x1 + pw * (kl / 0.6)
         py = y1 + ph * (1.0 - (acc - 35) / 30.0)
-        col = C_RED if label.startswith("R_lr1e-5") else (C_BLUE if label.startswith("R2_") else C_GREEN)
+        col = C_RED if label.startswith("R_lr1e-5") else C_GREEN
         body.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="5.2" fill="{col}" stroke="#fff" stroke-width="1"/>')
-        if label in ("A_G4_s1", "A_G4_s0", "R_lr1e-5_s0", "R2_G8_s0", "A_G16_s0"):
-            dx, dy = (7, -6) if label != "A_G4_s0" else (-6, -9)
-            anch = "start" if dx > 0 else "end"
-            body.append(f'<text x="{px+dx:.1f}" y="{py+dy:.1f}" text-anchor="{anch}" font-size="10" font-weight="600" fill="{col}">{label} ({acc:.1f}%)</text>')
+        if label in label_meta:
+            nice, dx, dy, anch = label_meta[label]
+            body.append(f'<text x="{px+dx:.1f}" y="{py+dy:.1f}" text-anchor="{anch}" font-size="10" font-weight="600" fill="{col}">{nice} ({acc:.1f}%)</text>')
 
     # Legend
     ly = 368
     items = [
         (C_BLUE, "Greedy mean (squares) & seeds", None),
         (C_AMBER, "Sampled mean (T=1)", "5,3"),
-        (C_GREEN, "Stage A (lr=3e-6)", None),
-        (C_RED, "Stage R (lr=1e-5, failed)", None),
+        (C_GREEN, "lr=3e-6 runs", None),
+        (C_RED, "lr=1e-5 (failed)", None),
     ]
     lx = 68
     for col, lab, dash in items:
