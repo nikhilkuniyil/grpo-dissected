@@ -2,6 +2,11 @@
 
 A from-scratch empirical and mechanistic interpretability study of Group Relative Policy Optimization (GRPO) on `allenai/OLMo-2-0425-1B` + GSM8K, built under a \$50 GPU budget.
 
+[![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](#quick-start)
+[![PyTorch](https://img.shields.io/badge/PyTorch-2.15-ee4c2c.svg)](#quick-start)
+[![Tests](https://img.shields.io/badge/tests-100%2B%20passing-brightgreen.svg)](#quick-start)
+[![Writeups](https://img.shields.io/badge/writeups-nikhilkuniyil.com-111827.svg)](https://nikhilkuniyil.com)
+
 [Part 1: Empirical Study](docs/article1_grpo_study.md) · [Part 2: Mechanistic Dissection](docs/article2_grpo_interp.md) · [Companion Router (`tiny-dynamo-grpo`)](https://github.com/nikhilkuniyil/tiny-dynamo-grpo)
 
 <p align="center">
