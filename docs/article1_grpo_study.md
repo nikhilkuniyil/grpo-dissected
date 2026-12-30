@@ -6,7 +6,7 @@ If you read the GRPO paper (Shao et al., 2024), the algorithm feels almost suspi
 
 Then you actually run it on a 1B base model—and watch your greedy accuracy *drop* while your training reward climbs.
 
-This post is a practical, from-scratch empirical study of **Group Relative Policy Optimization (GRPO)** on `allenai/OLMo-2-0425-1B` trained on **GSM8K**, built under a strict \$50 rented-GPU budget. Rather than presenting a sanitized "here is my winning curve" tutorial, I want to walk through the three things that actually surprised me when I ran controlled experiments—and the concrete rules of thumb I'd now follow on any GRPO run.
+This post is a practical, from-scratch empirical study of **Group Relative Policy Optimization (GRPO)** on `allenai/OLMo-2-0425-1B` trained on **[GSM8K](https://huggingface.co/datasets/openai/gsm8k)** (OpenAI's benchmark of ~8,500 grade-school math word problems requiring 2–8 arithmetic steps and ending in a single verifiable number), built under a strict \$50 rented-GPU budget. Rather than presenting a sanitized "here is my winning curve" tutorial, I want to walk through the three things that actually surprised me when I ran controlled experiments—and the concrete rules of thumb I'd now follow on any GRPO run.
 
 ### The Short Version (Four Takeaways)
 

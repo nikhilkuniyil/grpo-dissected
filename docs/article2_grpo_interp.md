@@ -2,7 +2,7 @@
 
 *Draft for [nikhilkuniyil.com](https://nikhilkuniyil.com) — ready for author edits.*
 
-In Part 1, training `allenai/OLMo-2-0425-1B` on GSM8K with GRPO (`lr=3e-6`, `G=8`, `80` steps) lifted held-out test greedy accuracy from **`40.6% → 53.3% / 55.0%`** (`+12.7` / `+14.4` pts).
+In Part 1, training `allenai/OLMo-2-0425-1B` on **[GSM8K](https://huggingface.co/datasets/openai/gsm8k)** (OpenAI's ~8,500-problem grade-school math word-problem benchmark with exact numerical answers) with GRPO (`lr=3e-6`, `G=8`, `80` steps) lifted held-out test greedy accuracy from **`40.6% → 53.3% / 55.0%`** (`+12.7` / `+14.4` pts).
 
 That tells us *that* RL worked. It tells us nothing about *where* inside the 16-layer transformer the improvement actually lives. Did GRPO rewrite the whole network evenly? Did it mostly tweak the final layers to format answers and sharpen output logits? Or did it change earlier computation?
 
